@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Venom Agent</title><style>
+body{max-width:650px;margin:auto;background:#091116;color:#edf7fa;font:15px system-ui;padding:24px 15px}h1{display:flex;align-items:center;gap:13px;letter-spacing:-1px}img{width:39px}button,input,textarea,article,pre{font:inherit;color:inherit;padding:13px;background:#15212b;border:1px solid #34404b;border-radius:13px;box-sizing:border-box}textarea,input,article,pre,section button{margin:7px 0;width:100%;display:block}section button,pre{text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}button{cursor:pointer}button:active{opacity:.75}.go{background:#7bf2c5;color:#051f18;font-weight:bold}small,p{color:#b4c2d0}b{color:#75e7bf}#canvas{position:relative;background:radial-gradient(#235350 1px,transparent 1px) 0 0/18px 18px #10222a;min-height:240px;border-radius:14px;overflow:hidden}#canvas span{position:absolute;color:#8cf0c2;background:#0e1c24;border:1px solid #80efc0;padding:4px;border-radius:6px;font-size:11px;max-width:55%;pointer-events:none}details{margin:16px 0}#feed{margin-bottom:28px}
+
+.practice {margin-left:calc(27vw + (73vw - min(680px,73vw)) / 2);font-family:system-ui,sans-serif}
+#lesson {position:fixed;top:0;left:0;bottom:0;width:27vw;padding:30px 26px;background:radial-gradient(ellipse 112% 45% at 0 0,#12362e50,transparent),#0d1518;box-sizing:border-box;border-right:1px solid #273a39;overflow:auto}
+#lesson div {display:flex;align-items:center;gap:11px;font-size:20px;font-weight:700;letter-spacing:-.04em}
+#lesson img {width:29px}
+#lesson small {font-size:11px;border:1px solid #273a39;border-radius:5px;padding:4px 7px;color:#b4c7c4}
+#lesson strong {display:flex;gap:12px;font-size:13px;color:#7ef6c6;margin:36px 0 15px;letter-spacing:.035em}
+#lesson span {color:#c8d6d8}
+#lesson i {display:block;background:linear-gradient(90deg,#7ef6c6 84%,#263734 84%);height:4px;border-radius:8px}
+#lesson h2 {font-size:clamp(27px,2.45vw,38px);letter-spacing:-.05em;line-height:1.08;margin:36px 0 16px}
+#lesson p {font-size:16px;line-height:1.55;color:#d8e4e4}
+#lesson code {display:block;font:14px/1.55 monospace;color:#7ef6c6;background:#08120f;border:1px solid #264339;padding:13px;border-radius:12px;user-select:all}
+@media(max-width:900px){.practice{margin:auto;padding:12px 16px}#lesson{position:static;width:auto;padding:16px;border-radius:16px;border:1px solid #273a39}#lesson div,#lesson i{display:none}#lesson strong{margin:0}#lesson h2{font-size:22px;margin:8px 0}#lesson p{font-size:14px;margin:8px 0}#lesson code{font-size:13px;padding:7px}}
+[hidden]{display:none!important}
+</style><script src="https://telegram.org/js/telegram-web-app.js" defer></script><script defer src="/mini.js"></script></head>
+<body><h1><img src="/venom.svg" alt="">Venom Agent</h1><b id="status">Companion</b><div id="pair"><input type="password" id="token" placeholder="Paired device key"><button id="connect">Connect</button></div>
+<textarea id="prompt" rows="3" placeholder="Plan a task or type /calc 12*7"></textarea><button class="go" id="send">Run mission</button> <button id="hand">Hand off</button> <button id="refresh">Refresh</button>
+<details><summary>Share a text snippet</summary><p>Use the text box above. Shared text expires after 10 minutes.</p><button id="clip">Share</button> <button id="paste">Receive</button></details>
+<details id="collab"><summary>Project canvas</summary><p>Tap to mark a point.</p><div id="canvas"></div></details>
+<pre id="result" hidden></pre><h3>Mission activity</h3><section id="jobs"></section><section id="feed"></section></body></html>

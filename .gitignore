@@ -1,0 +1,39 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.log
+dist/
+build/
+
+*.p12
+*.jks
+*.keystore
+*.idsig
+*.v12
+
+# Private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.db
+*.sqlite*
+*.log
+credentials.json
+secrets.json
+
+# Local environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+
+# Generated builds
+build/
+dist/

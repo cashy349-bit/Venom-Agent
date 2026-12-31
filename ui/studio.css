@@ -1,0 +1,293 @@
+.tag.partial,
+.tag.blocked {
+  color: #ffc57c;
+  background: #ffbd6315;
+}
+.diveShortcut .ico,
+#side .nav[data-v='dive'] .ico {
+  color: var(--mint);
+}
+.diveShortcut {
+  display: inline-flex;
+}
+.divePage {
+  display: grid;
+  gap: 17px;
+}
+.divePage > * {
+  min-width: 0;
+}
+.diveBanner {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  align-items: center;
+  border-radius: 22px;
+  background: linear-gradient(115deg, #111e22 5%, #0c1a1e 50%, #0b1626);
+  padding: 32px 34px;
+  border: 1px solid #26403f;
+  min-height: 240px;
+}
+.diveBanner:after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  z-index: -1;
+  background: linear-gradient(90deg, #101d20 0%, #101d20bd 33%, transparent 65%);
+}
+.diveIntro {
+  max-width: 47%;
+}
+.diveIntro h1 {
+  font-size: clamp(32px, 3.7vw, 46px);
+  letter-spacing: -1.9px;
+  margin: 9px 0 5px;
+}
+.diveIntro h1 span,
+.diveEyebrow {
+  color: var(--mint);
+}
+.diveEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.diveEyebrow .ico {
+  width: 15px;
+}
+.diveIntro p {
+  font-size: 14px;
+  color: #b0c3c5;
+  max-width: 370px;
+  line-height: 1.6;
+  margin-bottom: 21px;
+}
+.diveIntro .line {
+  gap: 12px;
+}
+.diveArt {
+  position: absolute;
+  right: -1%;
+  width: 65%;
+  height: 115%;
+  z-index: -2;
+  pointer-events: none;
+}
+.diveSpin {
+  animation: dive-turn 29s linear infinite;
+}
+@keyframes dive-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.diveGrid,
+.diveExtras {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 17px;
+}
+.divePage .tile {
+  padding: 22px;
+  border-radius: 17px;
+}
+.divePage .tile.stack,
+.divePage .diveExtras {
+  align-content: start;
+}
+.divePage .stack {
+  gap: 13px;
+  min-width: 0;
+}
+.divePage .tile h2 {
+  font-size: 17px;
+}
+.divePage .tile h3,
+.diveHint {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.divePage .tile h3 .ico,
+.divePage .tile > .split > .ico,
+.diveHint .ico {
+  color: var(--mint);
+  width: 18px;
+  height: 18px;
+}
+.diveList {
+  display: grid;
+  gap: 5px;
+  margin-top: 1px;
+}
+.diveList button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 10px;
+  color: #d5e1e4;
+  text-align: left;
+  background: #ffffff04;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.diveList button:hover {
+  background: var(--soft);
+}
+.diveList button .ico {
+  color: #88d5bd;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.diveList button .ico:last-child {
+  color: var(--muted);
+  margin-left: auto;
+}
+.diveNote .line {
+  gap: 12px;
+}
+.diveNote textarea {
+  resize: vertical;
+  min-height: 68px;
+  font-family: inherit;
+}
+.diveNote input,
+.diveNote textarea {
+  font-size: 13px;
+}
+.divePage label {
+  gap: 6px;
+}
+.divePage .tile p {
+  font-size: 13px;
+}
+.diveExtras > div:nth-child(2) {
+  border-left: 1px solid var(--line);
+  padding-left: 22px;
+}
+.diveExtras strong {
+  color: var(--fg);
+  font-weight: 400;
+}
+.divePage .tile small {
+  overflow-wrap: anywhere;
+}
+.diveCapture .split {
+  gap: 15px;
+}
+.diveCapture .stack {
+  gap: 5px;
+  flex: 1;
+  min-width: min(100%, 260px);
+}
+.diveCapture .actions {
+  flex-wrap: wrap;
+}
+#diveReview {
+  margin-top: 20px;
+}
+#diveReview video,
+#diveReview canvas {
+  max-width: 100%;
+  max-height: 65vh;
+  border-radius: 10px;
+  margin: 12px auto;
+  width: auto;
+}
+#diveReview video:not([hidden]),
+#diveReview canvas:not([hidden]) {
+  display: block;
+}
+#diveReview canvas {
+  cursor: crosshair;
+}
+#diveHint {
+  color: var(--mint);
+}
+.diveHint {
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  padding: 0 5px;
+}
+@media (max-width: 1050px) {
+  .divePage .tile {
+    padding: 17px;
+  }
+  .diveIntro {
+    max-width: 57%;
+  }
+  .diveArt {
+    right: -6%;
+  }
+  .diveBanner {
+    padding: 25px;
+  }
+  .diveCapture .split {
+    flex-wrap: wrap;
+  }
+  .diveCapture .actions {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 850px) {
+  .diveShortcut {
+    display: none;
+  }
+  .diveIntro .line kbd {
+    display: none;
+  }
+}
+@media (max-width: 685px) {
+  .divePage {
+    gap: 13px;
+  }
+  .diveBanner {
+    padding: 22px 19px;
+    min-height: 222px;
+  }
+  .diveIntro {
+    max-width: none;
+  }
+  .diveIntro h1 {
+    font-size: 31px;
+  }
+  .diveIntro p {
+    font-size: 13px;
+    max-width: 67%;
+    margin-bottom: 15px;
+  }
+  .diveArt {
+    width: 77%;
+    right: -16%;
+    top: -9%;
+  }
+  .diveGrid,
+  .diveExtras {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+  .diveExtras > div:nth-child(2) {
+    border-left: 0;
+    padding: 15px 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .diveNote input,
+  .diveNote textarea {
+    font-size: 16px;
+  }
+  .diveCapture .actions .btn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .divePage .tile h2 {
+    font-size: 16px;
+  }
+}

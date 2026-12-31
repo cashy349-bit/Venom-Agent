@@ -1,0 +1,3152 @@
+[
+  {
+    "id": 1,
+    "name": "Autonomous reasoning",
+    "status": "Optional",
+    "note": "Agent mode chooses one registered tool per model round and can continue from its receipts."
+  },
+  {
+    "id": 2,
+    "name": "Self-correction",
+    "status": "Partial",
+    "note": "One corrected tool request is allowed. Repeated identical calls stop. There is no general repair engine."
+  },
+  {
+    "id": 3,
+    "name": "Long-term memory",
+    "status": "Included",
+    "note": "Project notes and mission history persist in SQLite."
+  },
+  {
+    "id": 4,
+    "name": "Context awareness",
+    "status": "Partial",
+    "note": "Follow-ups use earlier turns, attachments and relevant project notes. No ambient device monitoring."
+  },
+  {
+    "id": 5,
+    "name": "Adaptive learning",
+    "status": "Partial",
+    "note": "Store preferences and rate outcomes. Ratings are available to /review but do not retrain models."
+  },
+  {
+    "id": 6,
+    "name": "Multi-model routing",
+    "status": "Optional",
+    "note": "Auto respects per-agent ROUTES_JSON preferences and ordered fallbacks."
+  },
+  {
+    "id": 7,
+    "name": "Task prioritization",
+    "status": "Included",
+    "note": "Task board ranks priority, /next also considers deadlines. Run next raises a queued job."
+  },
+  {
+    "id": 8,
+    "name": "Goal persistence",
+    "status": "Included",
+    "note": "Open Activity after restart to resume paused runs. Interrupted tools require inspection."
+  },
+  {
+    "id": 9,
+    "name": "Fact verification",
+    "status": "Partial",
+    "note": "Evidence checks quotations against attached documents. It cannot validate every claim."
+  },
+  {
+    "id": 10,
+    "name": "Calibrated confidence estimates",
+    "status": "Planned",
+    "note": "No statistical confidence model."
+  },
+  {
+    "id": 11,
+    "name": "Screen understanding",
+    "status": "Partial",
+    "note": "Use screen preview, mark a still or send one frame to a configured Vision model. No continuous model feed."
+  },
+  {
+    "id": 12,
+    "name": "Mouse and keyboard control",
+    "status": "Partial",
+    "note": "VenomDive highlights controls and supports approved clicks and text edits inside a tab. No OS-wide pointer control."
+  },
+  {
+    "id": 13,
+    "name": "Application launching and management",
+    "status": "Partial",
+    "note": "/open starts approved local executables. No process management."
+  },
+  {
+    "id": 14,
+    "name": "File organization",
+    "status": "Included",
+    "note": "Use project folders, /organize, version history, restore and export."
+  },
+  {
+    "id": 15,
+    "name": "Terminal execution",
+    "status": "Partial",
+    "note": "Only fixed commands for optional tools and isolated tests. No unrestricted shell."
+  },
+  {
+    "id": 16,
+    "name": "Clipboard integration",
+    "status": "Included",
+    "note": "Copy results and paste images or text in the composer."
+  },
+  {
+    "id": 17,
+    "name": "Screenshot analysis",
+    "status": "Optional",
+    "note": "Vision with a capable model, /ocr with Tesseract, or /visualdiff with Pillow."
+  },
+  {
+    "id": 18,
+    "name": "Multi-monitor support",
+    "status": "Partial",
+    "note": "Screen picker can select an available display. One capture at a time."
+  },
+  {
+    "id": 19,
+    "name": "Software installation",
+    "status": "Planned",
+    "note": "No general system package manager."
+  },
+  {
+    "id": 20,
+    "name": "Background execution",
+    "status": "Included",
+    "note": "Local worker threads process queued runs while the service stays open."
+  },
+  {
+    "id": 21,
+    "name": "Autonomous browsing",
+    "status": "Partial",
+    "note": "Model can request approved static page reads. No authenticated browsing."
+  },
+  {
+    "id": 22,
+    "name": "Deep internet research",
+    "status": "Partial",
+    "note": "/research extracts up to five approved URLs. No open-web search crawler."
+  },
+  {
+    "id": 23,
+    "name": "Form filling",
+    "status": "Partial",
+    "note": "Use reviewed text replacements on ordinary pages in the optional extension. Sensitive fields and unsupported controls are skipped."
+  },
+  {
+    "id": 24,
+    "name": "Web extraction",
+    "status": "Optional",
+    "note": "/fetch extracts visible text and links for allowed static HTTPS pages."
+  },
+  {
+    "id": 25,
+    "name": "Price comparison",
+    "status": "Included",
+    "note": "/compareprices orders uploaded CSV offers in a single currency. /prices optionally extracts prices."
+  },
+  {
+    "id": 26,
+    "name": "Website change monitoring",
+    "status": "Optional",
+    "note": "Schedule /watch for an allowed URL. Text differences appear in Activity."
+  },
+  {
+    "id": 27,
+    "name": "Document analysis",
+    "status": "Optional",
+    "note": "Install document extras to process text PDFs, DOCX, XLSX and PPTX with document tools."
+  },
+  {
+    "id": 28,
+    "name": "Email management",
+    "status": "Partial",
+    "note": "/connect gmail lists labels and /connect outlook lists recent subjects. No inbox modifications."
+  },
+  {
+    "id": 29,
+    "name": "Shopping assistance and checkout",
+    "status": "Planned",
+    "note": "No checkout flow or payment handling."
+  },
+  {
+    "id": 30,
+    "name": "Live information retrieval",
+    "status": "Optional",
+    "note": "/fetch, /papers and /datasets return current service responses when online."
+  },
+  {
+    "id": 31,
+    "name": "Full-stack application generation",
+    "status": "Partial",
+    "note": "A model can draft source files with /write. Build and deployment are separate."
+  },
+  {
+    "id": 32,
+    "name": "Automatic debugging",
+    "status": "Partial",
+    "note": "Use the Ares role and provide logs. No unattended host repair."
+  },
+  {
+    "id": 33,
+    "name": "GitHub integration",
+    "status": "Optional",
+    "note": "/github owner/repo or owner/repo/number reads issue details."
+  },
+  {
+    "id": 34,
+    "name": "Codebase understanding",
+    "status": "Partial",
+    "note": "/map lists symbols and imports. Attach selected code to Forge for deeper review."
+  },
+  {
+    "id": 35,
+    "name": "Automated testing",
+    "status": "Optional",
+    "note": "/test runs unittest in offline Docker. /browser runs explicit HTML assertions."
+  },
+  {
+    "id": 36,
+    "name": "Code optimization",
+    "status": "Partial",
+    "note": "Forge can propose revisions. No automatic performance validation."
+  },
+  {
+    "id": 37,
+    "name": "Defensive code checks",
+    "status": "Partial",
+    "note": "/audit checks local Python syntax, JSON, merge markers and possible credentials. No full scanner."
+  },
+  {
+    "id": 38,
+    "name": "Pull request creation",
+    "status": "Planned",
+    "note": "No remote repository writes."
+  },
+  {
+    "id": 39,
+    "name": "HTML preview",
+    "status": "Included",
+    "note": "Preview HTML and inline CSS in Files with scripts and network resources disabled."
+  },
+  {
+    "id": 40,
+    "name": "Deployment management",
+    "status": "Planned",
+    "note": "No deployment credentials or production release service."
+  },
+  {
+    "id": 41,
+    "name": "Voice conversation",
+    "status": "Partial",
+    "note": "Browser dictation and result playback are turn based."
+  },
+  {
+    "id": 42,
+    "name": "Custom wake word",
+    "status": "Planned",
+    "note": "No background listening."
+  },
+  {
+    "id": 43,
+    "name": "Interruptible speech",
+    "status": "Optional",
+    "note": "Press the speaker control again to stop supported browser playback."
+  },
+  {
+    "id": 44,
+    "name": "Multilingual interaction",
+    "status": "Optional",
+    "note": "Set a speech locale and choose a multilingual model."
+  },
+  {
+    "id": 45,
+    "name": "Custom personalities",
+    "status": "Included",
+    "note": "Agents can be created, cloned and versioned. Applying a role to text generation needs a model."
+  },
+  {
+    "id": 46,
+    "name": "Animated 3D avatar",
+    "status": "Partial",
+    "note": "A procedurally projected particle core responds to pointer movement and microphone state. No character rig."
+  },
+  {
+    "id": 47,
+    "name": "Camera understanding",
+    "status": "Optional",
+    "note": "Capture a frame and submit it in Vision mode."
+  },
+  {
+    "id": 48,
+    "name": "Voice-controlled operations",
+    "status": "Partial",
+    "note": "Use voice to issue tab commands and confirm edits or clicks. Speech support varies by browser."
+  },
+  {
+    "id": 49,
+    "name": "Tone awareness",
+    "status": "Partial",
+    "note": "The Echo role can adapt its wording using a model. No audio emotion analysis."
+  },
+  {
+    "id": 50,
+    "name": "Offline speech recognition",
+    "status": "Optional",
+    "note": "/transcribe accepts audio with an installed local faster-whisper model."
+  },
+  {
+    "id": 51,
+    "name": "Multi-agent system",
+    "status": "Optional",
+    "note": "Council runs three roles concurrently before a synthesis pass."
+  },
+  {
+    "id": 52,
+    "name": "Agent creator",
+    "status": "Included",
+    "note": "Create a custom role by entering instructions under Agents."
+  },
+  {
+    "id": 53,
+    "name": "Dynamic tool creation",
+    "status": "Planned",
+    "note": "The tool registry is developer-controlled. Generated scripts are not loaded as tools."
+  },
+  {
+    "id": 54,
+    "name": "Workflow recovery",
+    "status": "Partial",
+    "note": "Independent mode retains results and prepares an incomplete-step draft. Review dependencies before rerunning."
+  },
+  {
+    "id": 55,
+    "name": "Scheduled automation",
+    "status": "Included",
+    "note": "Schedule a mission or workflow with a start time and repeat interval."
+  },
+  {
+    "id": 56,
+    "name": "Sandbox execution",
+    "status": "Optional",
+    "note": "/test uses a disposable restricted Python test container when Docker is enabled."
+  },
+  {
+    "id": 57,
+    "name": "Knowledge graph",
+    "status": "Partial",
+    "note": "Memory links notes by common words. No entity-resolution system."
+  },
+  {
+    "id": 58,
+    "name": "Cross-device synchronization",
+    "status": "Planned",
+    "note": "Project data remains on the host."
+  },
+  {
+    "id": 59,
+    "name": "Action rollback",
+    "status": "Partial",
+    "note": "Restore file and role revisions. External effects cannot be undone automatically."
+  },
+  {
+    "id": 60,
+    "name": "Proactive assistance",
+    "status": "Partial",
+    "note": "/frequent suggests repetitive work. Schedule a brief to get updates."
+  },
+  {
+    "id": 61,
+    "name": "Swarm intelligence",
+    "status": "Partial",
+    "note": "Council runs parallel reviewers. Agents cannot recursively delegate work."
+  },
+  {
+    "id": 62,
+    "name": "Digital twin",
+    "status": "Planned",
+    "note": "No imitation model trained on user behavior."
+  },
+  {
+    "id": 63,
+    "name": "Infinite workspace",
+    "status": "Planned",
+    "note": "No general zoomable work canvas."
+  },
+  {
+    "id": 64,
+    "name": "Mission mode",
+    "status": "Partial",
+    "note": "Durable missions and sequential workflows support checkpoints with finite model call limits."
+  },
+  {
+    "id": 65,
+    "name": "Live activity view",
+    "status": "Included",
+    "note": "Activity polls worker state and shows timestamped actions and results."
+  },
+  {
+    "id": 66,
+    "name": "Skill marketplace",
+    "status": "Planned",
+    "note": "No public marketplace or installation service."
+  },
+  {
+    "id": 67,
+    "name": "Time machine",
+    "status": "Partial",
+    "note": "File and agent version restore plus manual database backup. No universal time travel."
+  },
+  {
+    "id": 68,
+    "name": "Local AI mode",
+    "status": "Optional",
+    "note": "Use an installed Ollama model or compatible loopback endpoint."
+  },
+  {
+    "id": 69,
+    "name": "Predictive automation",
+    "status": "Partial",
+    "note": "/frequent detects repeated tasks for scheduling. Repetition is identified by exact prompt."
+  },
+  {
+    "id": 70,
+    "name": "Human takeover",
+    "status": "Partial",
+    "note": "Pause, cancel and edit missions between actions. No live remote desktop handoff."
+  },
+  {
+    "id": 71,
+    "name": "Cost intelligence",
+    "status": "Partial",
+    "note": "Usage tracks reported tokens and estimated prices with PRICES_JSON. No automatic spending optimization."
+  },
+  {
+    "id": 72,
+    "name": "Agent communication",
+    "status": "Partial",
+    "note": "Council sends proposals to the coordinating model. No peer messaging protocol."
+  },
+  {
+    "id": 73,
+    "name": "Persistent virtual computer",
+    "status": "Planned",
+    "note": "A local job service does not provision cloud desktops."
+  },
+  {
+    "id": 74,
+    "name": "Visual workflow builder",
+    "status": "Included",
+    "note": "Drag or use arrows to order commands in Automations. Supports linear flows."
+  },
+  {
+    "id": 75,
+    "name": "Improvement pipeline",
+    "status": "Partial",
+    "note": "/review, /benchmark and feedback expose performance. Human review chooses changes."
+  },
+  {
+    "id": 76,
+    "name": "Tree-based planning",
+    "status": "Planned",
+    "note": "No search tree over candidate actions."
+  },
+  {
+    "id": 77,
+    "name": "AI debate",
+    "status": "Optional",
+    "note": "Debate mode cross-critiques two independent proposals and synthesizes a response in five model calls."
+  },
+  {
+    "id": 78,
+    "name": "Outcome simulation",
+    "status": "Planned",
+    "note": "No environment simulator."
+  },
+  {
+    "id": 79,
+    "name": "Dynamic replanning",
+    "status": "Partial",
+    "note": "Agent mode can choose subsequent tools from prior results within budget."
+  },
+  {
+    "id": 80,
+    "name": "Experience library",
+    "status": "Included",
+    "note": "Pin successful missions, inspect them and use Edit or Run again."
+  },
+  {
+    "id": 81,
+    "name": "Mistake memory",
+    "status": "Included",
+    "note": "Failed runs are persisted. /review groups recurrent error messages."
+  },
+  {
+    "id": 82,
+    "name": "Automatic task decomposition",
+    "status": "Partial",
+    "note": "/plan uses simple rules. Plan mode can request model-generated milestones."
+  },
+  {
+    "id": 83,
+    "name": "Model fallback",
+    "status": "Optional",
+    "note": "Auto can change endpoints after transport or malformed-service errors."
+  },
+  {
+    "id": 84,
+    "name": "Context compression",
+    "status": "Partial",
+    "note": "Character caps and bounded history trim context. /summarize is a separate extractive tool."
+  },
+  {
+    "id": 85,
+    "name": "Uncertainty detection",
+    "status": "Planned",
+    "note": "No trained uncertainty detector."
+  },
+  {
+    "id": 86,
+    "name": "Episodic memory",
+    "status": "Included",
+    "note": "Search previous missions and follow prior turns by parent link."
+  },
+  {
+    "id": 87,
+    "name": "Semantic memory",
+    "status": "Partial",
+    "note": "Notes use literal term relevance and priorities rather than embeddings."
+  },
+  {
+    "id": 88,
+    "name": "Procedural memory",
+    "status": "Included",
+    "note": "Save a workflow on a schedule or pin it in Activity for reuse."
+  },
+  {
+    "id": 89,
+    "name": "Automatic memory prioritization",
+    "status": "Included",
+    "note": "Relevant terms and user-set ranks order the notes selected for context."
+  },
+  {
+    "id": 90,
+    "name": "Memory expiration",
+    "status": "Included",
+    "note": "Set lifetime in days. The scheduler purges expired notes."
+  },
+  {
+    "id": 91,
+    "name": "Encrypted knowledge vault",
+    "status": "Optional",
+    "note": "Use vault.py for named private notes on a supported system keyring. Regular project memory is unencrypted."
+  },
+  {
+    "id": 92,
+    "name": "Conversation search",
+    "status": "Included",
+    "note": "Search mission prompts across the 500 most recent or pinned records."
+  },
+  {
+    "id": 93,
+    "name": "Project-specific memories",
+    "status": "Included",
+    "note": "Queries and saved notes are scoped to the selected project."
+  },
+  {
+    "id": 94,
+    "name": "Visual memory",
+    "status": "Partial",
+    "note": "Camera and screenshot captures persist as files. No automatic visual retrieval."
+  },
+  {
+    "id": 95,
+    "name": "Memory dashboard",
+    "status": "Included",
+    "note": "Create, edit, prioritize and remove notes in Memory."
+  },
+  {
+    "id": 96,
+    "name": "Watch and learn",
+    "status": "Planned",
+    "note": "No learning from recorded user demonstrations."
+  },
+  {
+    "id": 97,
+    "name": "Action recorder",
+    "status": "Planned",
+    "note": "No desktop action recording."
+  },
+  {
+    "id": 98,
+    "name": "Virtual desktops",
+    "status": "Planned",
+    "note": "No independent workstation images."
+  },
+  {
+    "id": 99,
+    "name": "Parallel browser sessions",
+    "status": "Partial",
+    "note": "Independent /browser test jobs can use separate local Chromium processes."
+  },
+  {
+    "id": 100,
+    "name": "Application awareness",
+    "status": "Planned",
+    "note": "No active-window tracking."
+  },
+  {
+    "id": 101,
+    "name": "Resource management",
+    "status": "Partial",
+    "note": "Worker limits and Docker quotas are fixed. No adaptive hardware optimization."
+  },
+  {
+    "id": 102,
+    "name": "Automatic troubleshooting",
+    "status": "Partial",
+    "note": "/audit identifies specific source errors. Ares can review supplied diagnostics."
+  },
+  {
+    "id": 103,
+    "name": "Crash recovery",
+    "status": "Included",
+    "note": "Unexpectedly interrupted runs become paused. Interrupted side effects are not silently repeated."
+  },
+  {
+    "id": 104,
+    "name": "Remote device management",
+    "status": "Planned",
+    "note": "No remote enrollment or controls."
+  },
+  {
+    "id": 105,
+    "name": "Universal file conversion",
+    "status": "Partial",
+    "note": "/convert, /image and /media handle selected formats only."
+  },
+  {
+    "id": 106,
+    "name": "Text-to-image generation",
+    "status": "Planned",
+    "note": "No image generator bundled."
+  },
+  {
+    "id": 107,
+    "name": "Text-to-video generation",
+    "status": "Planned",
+    "note": "No video synthesis provider."
+  },
+  {
+    "id": 108,
+    "name": "Image editing",
+    "status": "Optional",
+    "note": "/image applies resize, sharpen, grayscale, thumbnail or contrast with Pillow."
+  },
+  {
+    "id": 109,
+    "name": "Original music generation",
+    "status": "Planned",
+    "note": "No music generation service."
+  },
+  {
+    "id": 110,
+    "name": "Sound effects generation",
+    "status": "Planned",
+    "note": "No sound effect generator."
+  },
+  {
+    "id": 111,
+    "name": "Automatic video editing",
+    "status": "Partial",
+    "note": "/media creates muted previews and contact sheets via FFmpeg."
+  },
+  {
+    "id": 112,
+    "name": "3D model generation",
+    "status": "Planned",
+    "note": "No 3D asset generation engine."
+  },
+  {
+    "id": 113,
+    "name": "Website design",
+    "status": "Partial",
+    "note": "A model can propose markup. Preview HTML in Files."
+  },
+  {
+    "id": 114,
+    "name": "Slides and infographics",
+    "status": "Partial",
+    "note": "/slides exports a text deck with python-pptx. No infographic engine."
+  },
+  {
+    "id": 115,
+    "name": "Game development",
+    "status": "Partial",
+    "note": "A model can draft code. No full interactive game editor."
+  },
+  {
+    "id": 116,
+    "name": "Repository mapping",
+    "status": "Partial",
+    "note": "/map lists attached files and Python or JS connections. No whole-repository resolver."
+  },
+  {
+    "id": 117,
+    "name": "Architecture generation",
+    "status": "Partial",
+    "note": "Plan mode can draft architecture with a model. No infrastructure generator."
+  },
+  {
+    "id": 118,
+    "name": "Live code execution",
+    "status": "Partial",
+    "note": "Restricted Docker tests and isolated browser checks. No general REPL."
+  },
+  {
+    "id": 119,
+    "name": "Dependency conflict resolution",
+    "status": "Partial",
+    "note": "/dependencies flags conflicting exact version pins. No transitive dependency solver."
+  },
+  {
+    "id": 120,
+    "name": "Documentation generation",
+    "status": "Included",
+    "note": "/docs writes a Markdown reference from Python signatures and docstrings."
+  },
+  {
+    "id": 121,
+    "name": "Database design",
+    "status": "Partial",
+    "note": "A coding model can draft schema text. No live database access."
+  },
+  {
+    "id": 122,
+    "name": "API integration builder",
+    "status": "Partial",
+    "note": "Registered services and optional MCP client. No general builder UI."
+  },
+  {
+    "id": 123,
+    "name": "Automatic CI/CD setup",
+    "status": "Planned",
+    "note": "No automated CI deployment."
+  },
+  {
+    "id": 124,
+    "name": "Performance profiler",
+    "status": "Partial",
+    "note": "/profile ranks supplied timing data. No automatic instrumentation."
+  },
+  {
+    "id": 125,
+    "name": "Code migration",
+    "status": "Planned",
+    "note": "No verified framework migration system."
+  },
+  {
+    "id": 126,
+    "name": "Local-first processing",
+    "status": "Included",
+    "note": "Local tools and storage work without accounts or network."
+  },
+  {
+    "id": 127,
+    "name": "Encrypted credential vault",
+    "status": "Optional",
+    "note": "vault.py integrates supported OS keyrings for selected service credentials. No in-app key display."
+  },
+  {
+    "id": 128,
+    "name": "Biometrics",
+    "status": "Planned",
+    "note": "No operating-system authentication integration."
+  },
+  {
+    "id": 129,
+    "name": "Per-tool permissions",
+    "status": "Included",
+    "note": "DISABLE_TOOLS removes commands. Sensitive actions require one-time review."
+  },
+  {
+    "id": 130,
+    "name": "Prompt injection handling",
+    "status": "Partial",
+    "note": "/inspect and model context checks flag some common text patterns. No guarantee against adversarial data."
+  },
+  {
+    "id": 131,
+    "name": "Malicious file detection",
+    "status": "Planned",
+    "note": "No antivirus engine or malware sandbox."
+  },
+  {
+    "id": 132,
+    "name": "Network activity dashboard",
+    "status": "Partial",
+    "note": "Timeline records service actions and model calls. No device-wide network monitor."
+  },
+  {
+    "id": 133,
+    "name": "Audit logs",
+    "status": "Partial",
+    "note": "Mission actions are logged. Not all operator edits are audited."
+  },
+  {
+    "id": 134,
+    "name": "Emergency stop",
+    "status": "Included",
+    "note": "The header stop control cancels queued work and disables schedules. In-flight calls may finish."
+  },
+  {
+    "id": 135,
+    "name": "Sensitive data redaction",
+    "status": "Partial",
+    "note": "/redact and text filters cover common patterns only. Always review data before sharing."
+  },
+  {
+    "id": 136,
+    "name": "Interactive neural sphere",
+    "status": "Included",
+    "note": "Mission control renders a rotating point cloud with pointer interaction."
+  },
+  {
+    "id": 137,
+    "name": "Holographic HUD",
+    "status": "Partial",
+    "note": "Dark translucent panels and orbital graphics. No physical display integration."
+  },
+  {
+    "id": 138,
+    "name": "Live agent map",
+    "status": "Planned",
+    "note": "No live communication graph."
+  },
+  {
+    "id": 139,
+    "name": "Dynamic environment",
+    "status": "Partial",
+    "note": "Mic state and accent preferences alter visuals. No activity-specific theme engine."
+  },
+  {
+    "id": 140,
+    "name": "Floating desktop companion",
+    "status": "Planned",
+    "note": "No native overlay."
+  },
+  {
+    "id": 141,
+    "name": "Execution timeline",
+    "status": "Included",
+    "note": "Mission detail displays timestamped operations and available receipts."
+  },
+  {
+    "id": 142,
+    "name": "Voice waveform",
+    "status": "Optional",
+    "note": "Voice memo uses the browser audio analyzer to draw a live waveform."
+  },
+  {
+    "id": 143,
+    "name": "Split-screen workspace",
+    "status": "Partial",
+    "note": "Result and timeline share a desktop view. No four-pane IDE."
+  },
+  {
+    "id": 144,
+    "name": "Gesture controls",
+    "status": "Planned",
+    "note": "No gesture detection model."
+  },
+  {
+    "id": 145,
+    "name": "Appearance settings",
+    "status": "Partial",
+    "note": "Four persistent accent palettes. Layout is responsive but fixed."
+  },
+  {
+    "id": 146,
+    "name": "Device ecosystem",
+    "status": "Partial",
+    "note": "Optional /connect home reads Home Assistant states. No multi-device controls."
+  },
+  {
+    "id": 147,
+    "name": "Agent cloning",
+    "status": "Included",
+    "note": "Copy any role, choose a new name and save independent instructions."
+  },
+  {
+    "id": 148,
+    "name": "Continuous improvement",
+    "status": "Partial",
+    "note": "Benchmark history and ratings can be reviewed on a schedule. No automatic edits."
+  },
+  {
+    "id": 149,
+    "name": "Offline intelligence",
+    "status": "Included",
+    "note": "Offline summaries, formulas, search, project tools and optional local inference."
+  },
+  {
+    "id": 150,
+    "name": "Mission control",
+    "status": "Partial",
+    "note": "Project dashboard for local work, agents and schedules. No remote device fleet."
+  },
+  {
+    "id": 151,
+    "name": "Goal negotiation",
+    "status": "Partial",
+    "note": "Decision mode compares alternatives. User resolves any competing objectives."
+  },
+  {
+    "id": 152,
+    "name": "Alternative strategies",
+    "status": "Optional",
+    "note": "Decision mode solicits alternative approaches and ranks the supplied ratings with an explicit formula."
+  },
+  {
+    "id": 153,
+    "name": "Task dependency mapping",
+    "status": "Included",
+    "note": "The task board enforces prerequisites and /track creates sequential links."
+  },
+  {
+    "id": 154,
+    "name": "Predictive failure detection",
+    "status": "Partial",
+    "note": "Syntax, database and dependency checks can flag specific problems. No general predictive model."
+  },
+  {
+    "id": 155,
+    "name": "Adaptive execution speed",
+    "status": "Planned",
+    "note": "No automatic quality-latency controller."
+  },
+  {
+    "id": 156,
+    "name": "Decision history",
+    "status": "Partial",
+    "note": "Timeline records choices and tool results. It does not expose private model reasoning."
+  },
+  {
+    "id": 157,
+    "name": "Requirement extraction",
+    "status": "Optional",
+    "note": "Blueprint extracts requirements, risks, acceptance criteria and milestones for review from a request."
+  },
+  {
+    "id": 158,
+    "name": "Interruption handling",
+    "status": "Partial",
+    "note": "Cancel a pending tab action, stop the controller or pause a queued mission. In-flight calls may finish."
+  },
+  {
+    "id": 159,
+    "name": "Completion verification",
+    "status": "Partial",
+    "note": "/validate enforces required terms. /browser and /test verify explicit cases."
+  },
+  {
+    "id": 160,
+    "name": "Dynamic resource allocation",
+    "status": "Planned",
+    "note": "Worker counts and caps are configured at launch."
+  },
+  {
+    "id": 161,
+    "name": "Automatic model benchmarking",
+    "status": "Partial",
+    "note": "Compare runs parallel requests and /benchmark aggregates prior runs. No standard test corpus."
+  },
+  {
+    "id": 162,
+    "name": "Model downloads and management",
+    "status": "Optional",
+    "note": "Discover Ollama installations in Settings. /pull requests a local model download after approval."
+  },
+  {
+    "id": 163,
+    "name": "Model leaderboard",
+    "status": "Included",
+    "note": "/benchmark orders models by result ratings and mean call latency."
+  },
+  {
+    "id": 164,
+    "name": "Token prediction",
+    "status": "Partial",
+    "note": "/estimate uses a four-character heuristic. It is not a tokenizer."
+  },
+  {
+    "id": 165,
+    "name": "Context window management",
+    "status": "Partial",
+    "note": "Bounded history and configured character limits. No provider-specific token counting."
+  },
+  {
+    "id": 166,
+    "name": "GPU optimization",
+    "status": "Planned",
+    "note": "Hardware allocation is left to the model server."
+  },
+  {
+    "id": 167,
+    "name": "Quantized models",
+    "status": "Partial",
+    "note": "Ollama can serve supported quantized models. Venom does not perform quantization."
+  },
+  {
+    "id": 168,
+    "name": "Fine-tuning",
+    "status": "Planned",
+    "note": "No training job pipeline."
+  },
+  {
+    "id": 169,
+    "name": "Response comparison",
+    "status": "Optional",
+    "note": "Compare mode runs up to four configured models on the same input and displays each answer."
+  },
+  {
+    "id": 170,
+    "name": "Hybrid inference",
+    "status": "Partial",
+    "note": "Configure local and hosted endpoints with Auto. No split-model inference."
+  },
+  {
+    "id": 171,
+    "name": "Browser streaming",
+    "status": "Partial",
+    "note": "Live browser preview on this device. Only individual frames can be saved or attached."
+  },
+  {
+    "id": 172,
+    "name": "Terminal streaming",
+    "status": "Planned",
+    "note": "Test output is collected at completion."
+  },
+  {
+    "id": 173,
+    "name": "Task queue management",
+    "status": "Partial",
+    "note": "Run next raises priority. Pause and cancel remove work from the active queue. No arbitrary sorting."
+  },
+  {
+    "id": 174,
+    "name": "Virtual desktop camera",
+    "status": "Planned",
+    "note": "No virtual desktop stream."
+  },
+  {
+    "id": 175,
+    "name": "Artifact panel",
+    "status": "Included",
+    "note": "Mission outputs open in Files. Includes image, video, text and static HTML previews."
+  },
+  {
+    "id": 176,
+    "name": "Interactive code editor",
+    "status": "Included",
+    "note": "Edit source text and save revisions in Files. Plain text, without language services."
+  },
+  {
+    "id": 177,
+    "name": "Execution graph",
+    "status": "Partial",
+    "note": "Task cards show prerequisites and workflow steps are ordered. No live graph layout."
+  },
+  {
+    "id": 178,
+    "name": "Checkpoint branching",
+    "status": "Partial",
+    "note": "Open previous versions and start new follow-ups from any mission. No forked OS snapshots."
+  },
+  {
+    "id": 179,
+    "name": "Session replay",
+    "status": "Partial",
+    "note": "Inspect the event timeline and rerun a mission. No deterministic playback."
+  },
+  {
+    "id": 180,
+    "name": "Manual intervention",
+    "status": "Partial",
+    "note": "Approve, pause or cancel between actions. In-flight calls are not preempted."
+  },
+  {
+    "id": 181,
+    "name": "Meeting transcription",
+    "status": "Optional",
+    "note": "/transcribe creates a time-coded transcript and extractive summary with local faster-whisper."
+  },
+  {
+    "id": 182,
+    "name": "Calendar conflicts",
+    "status": "Partial",
+    "note": "/calendar checks uploaded CSV events for overlaps. No automatic rescheduling."
+  },
+  {
+    "id": 183,
+    "name": "Daily briefings",
+    "status": "Included",
+    "note": "Schedule /brief every 1440 minutes within a project."
+  },
+  {
+    "id": 184,
+    "name": "Notification filtering",
+    "status": "Partial",
+    "note": "The notification list selects approvals, errors and scheduled results. No learned preferences."
+  },
+  {
+    "id": 185,
+    "name": "Receipt and document organization",
+    "status": "Partial",
+    "note": "/organize copies by extension. /ocr can extract receipt text. No automatic receipt classification."
+  },
+  {
+    "id": 186,
+    "name": "Itinerary planning",
+    "status": "Partial",
+    "note": "A connected model can draft an itinerary. There is no reservations system."
+  },
+  {
+    "id": 187,
+    "name": "Expense tracking",
+    "status": "Included",
+    "note": "Retain an expenses CSV in Files and run /expenses for category totals."
+  },
+  {
+    "id": 188,
+    "name": "Custom voice profiles",
+    "status": "Partial",
+    "note": "Choose a device voice and pronunciation rules. No voice cloning."
+  },
+  {
+    "id": 189,
+    "name": "Translation",
+    "status": "Partial",
+    "note": "Use a multilingual model with text or transcribed material. No streaming translation."
+  },
+  {
+    "id": 190,
+    "name": "Location-based reminders",
+    "status": "Planned",
+    "note": "Reminder triggers are time based only."
+  },
+  {
+    "id": 191,
+    "name": "Issue-to-code",
+    "status": "Partial",
+    "note": "Read a GitHub issue and use a Forge follow-up to propose changes. No automatic repository patches."
+  },
+  {
+    "id": 192,
+    "name": "Screenshot-to-frontend",
+    "status": "Partial",
+    "note": "Use Vision to request markup and save it manually. No pixel-match guarantee."
+  },
+  {
+    "id": 193,
+    "name": "Design tool integration",
+    "status": "Planned",
+    "note": "No direct design service connector."
+  },
+  {
+    "id": 194,
+    "name": "Regression tests",
+    "status": "Optional",
+    "note": "Schedule supported Docker test runs or browser checks. Each execution needs confirmation."
+  },
+  {
+    "id": 195,
+    "name": "Visual bug detection",
+    "status": "Partial",
+    "note": "/visualdiff identifies changed pixels in same-size images. It cannot decide correctness."
+  },
+  {
+    "id": 196,
+    "name": "Cross-platform builds",
+    "status": "Planned",
+    "note": "No mobile or desktop build farm."
+  },
+  {
+    "id": 197,
+    "name": "Migration testing",
+    "status": "Included",
+    "note": "/migrate tests a SQLite schema, migration and optional assertion in memory."
+  },
+  {
+    "id": 198,
+    "name": "Production monitoring",
+    "status": "Partial",
+    "note": "Schedule /watch to compare permitted websites. No production metrics or escalation chain."
+  },
+  {
+    "id": 199,
+    "name": "Release notes",
+    "status": "Included",
+    "note": "/releases groups conventional commit messages into changes, fixes and tests."
+  },
+  {
+    "id": 200,
+    "name": "Project reconstruction",
+    "status": "Planned",
+    "note": "No reliable recovery of missing code or files."
+  },
+  {
+    "id": 201,
+    "name": "Custom agent SDK",
+    "status": "Partial",
+    "note": "Python tool decorator and role definitions are extension points. No standalone SDK distribution."
+  },
+  {
+    "id": 202,
+    "name": "Plugin development environment",
+    "status": "Planned",
+    "note": "No plugin editor or packaging service."
+  },
+  {
+    "id": 203,
+    "name": "MCP server manager",
+    "status": "Partial",
+    "note": "One configured Streamable HTTP client can list and invoke approved tools. No server fleet management."
+  },
+  {
+    "id": 204,
+    "name": "Agent-to-agent protocol",
+    "status": "Planned",
+    "note": "No external agent messaging standard."
+  },
+  {
+    "id": 205,
+    "name": "Shared knowledge databases",
+    "status": "Partial",
+    "note": "Roles in one workspace share project notes. No team access controls."
+  },
+  {
+    "id": 206,
+    "name": "Multi-user collaboration",
+    "status": "Planned",
+    "note": "Single-operator local service."
+  },
+  {
+    "id": 207,
+    "name": "Agent version control",
+    "status": "Included",
+    "note": "Custom agent edits create revisions. Open a version and save it to restore."
+  },
+  {
+    "id": 208,
+    "name": "Task templates",
+    "status": "Included",
+    "note": "Quick start, mission editing and saved workflows allow reuse."
+  },
+  {
+    "id": 209,
+    "name": "Custom tool policies",
+    "status": "Included",
+    "note": "Configure disabled tools, allowed web hosts, approved MCP names and application paths."
+  },
+  {
+    "id": 210,
+    "name": "Distributed execution",
+    "status": "Planned",
+    "note": "Workers run on one host."
+  },
+  {
+    "id": 211,
+    "name": "WebGL core",
+    "status": "Partial",
+    "note": "3D math and 2D Canvas projection. No WebGL renderer."
+  },
+  {
+    "id": 212,
+    "name": "Spatial audio",
+    "status": "Planned",
+    "note": "No spatial sound engine."
+  },
+  {
+    "id": 213,
+    "name": "Dynamic glass effects",
+    "status": "Partial",
+    "note": "Modal backdrop blur and core lighting. No real-time glass shaders."
+  },
+  {
+    "id": 214,
+    "name": "Command palette",
+    "status": "Included",
+    "note": "Ctrl K or Command K searches pages, commands, projects' current data and recent tasks."
+  },
+  {
+    "id": 215,
+    "name": "Animated role avatars",
+    "status": "Planned",
+    "note": "Each role has an icon. No independent character animation."
+  },
+  {
+    "id": 216,
+    "name": "Infinite zoom canvas",
+    "status": "Planned",
+    "note": "No freeform document canvas."
+  },
+  {
+    "id": 217,
+    "name": "Transparent desktop overlay",
+    "status": "Planned",
+    "note": "No native window integration."
+  },
+  {
+    "id": 218,
+    "name": "Adaptive dashboards",
+    "status": "Partial",
+    "note": "Page content and layouts adapt to device width, mission state and active tools."
+  },
+  {
+    "id": 219,
+    "name": "Knowledge universe",
+    "status": "Included",
+    "note": "Memory → Connections projects notes onto a rotating sphere and shows keyword links."
+  },
+  {
+    "id": 220,
+    "name": "Cinematic startup sequence",
+    "status": "Planned",
+    "note": "App opens directly into Mission control."
+  },
+  {
+    "id": 221,
+    "name": "Dream mode",
+    "status": "Partial",
+    "note": "Schedule /review for a retrospective. No idle detector or automatic self-editing."
+  },
+  {
+    "id": 222,
+    "name": "Parallel universe",
+    "status": "Partial",
+    "note": "Compare mode runs independent model responses. No OS-level parallel execution branches."
+  },
+  {
+    "id": 223,
+    "name": "Autonomous skill acquisition",
+    "status": "Planned",
+    "note": "No automatic generation and installation of tool code."
+  },
+  {
+    "id": 224,
+    "name": "Digital workforce",
+    "status": "Partial",
+    "note": "Multi-role council and assigned tasks. Assignments do not automatically run workers."
+  },
+  {
+    "id": 225,
+    "name": "Agent factory",
+    "status": "Partial",
+    "note": "Agent designer drafts a role with example tests. User imports and edits roles locally. No hosted deployment."
+  },
+  {
+    "id": 226,
+    "name": "Self-evaluation",
+    "status": "Partial",
+    "note": "/score measures specified term coverage. It does not validate truth."
+  },
+  {
+    "id": 227,
+    "name": "Prompt optimization",
+    "status": "Planned",
+    "note": "No automatic prompt tuning."
+  },
+  {
+    "id": 228,
+    "name": "Skill evolution",
+    "status": "Planned",
+    "note": "No learned modification of registered tools."
+  },
+  {
+    "id": 229,
+    "name": "Failure pattern recognition",
+    "status": "Included",
+    "note": "/review counts recurring error messages and lists user feedback."
+  },
+  {
+    "id": 230,
+    "name": "Knowledge gap detection",
+    "status": "Partial",
+    "note": "/coverage checks requested terms against project notes. No concept-level assessment."
+  },
+  {
+    "id": 231,
+    "name": "Automatic learning curriculum",
+    "status": "Optional",
+    "note": "Curriculum generates a structured course from the goal with prerequisites, exercises and criteria."
+  },
+  {
+    "id": 232,
+    "name": "Behavior adaptation",
+    "status": "Partial",
+    "note": "Role instructions and project notes inform connected models. No behavioral training."
+  },
+  {
+    "id": 233,
+    "name": "Strategy benchmarking",
+    "status": "Partial",
+    "note": "Compare responses and ratings. No controlled experiment runner."
+  },
+  {
+    "id": 234,
+    "name": "Knowledge consolidation",
+    "status": "Partial",
+    "note": "Identical memory entries are merged within a project. No semantic deduplication."
+  },
+  {
+    "id": 235,
+    "name": "Improvement sandbox",
+    "status": "Planned",
+    "note": "The app never modifies its own runtime automatically."
+  },
+  {
+    "id": 236,
+    "name": "Video understanding",
+    "status": "Partial",
+    "note": "Generate a contact sheet and use Vision. No live video model."
+  },
+  {
+    "id": 237,
+    "name": "Object tracking",
+    "status": "Planned",
+    "note": "No real-time tracking layer."
+  },
+  {
+    "id": 238,
+    "name": "Handwriting recognition",
+    "status": "Partial",
+    "note": "A compatible Vision model may interpret uploaded handwriting. No handwriting-specific model."
+  },
+  {
+    "id": 239,
+    "name": "Equation recognition",
+    "status": "Partial",
+    "note": "Vision may extract equations. /calc accepts numeric arithmetic only."
+  },
+  {
+    "id": 240,
+    "name": "Screen element detection",
+    "status": "Partial",
+    "note": "The controller finds labeled DOM controls. Vision can inspect stills. No automatic pixel-based clicking."
+  },
+  {
+    "id": 241,
+    "name": "Visual document comparison",
+    "status": "Optional",
+    "note": "Use /visualdiff on image exports of equal dimensions with Pillow."
+  },
+  {
+    "id": 242,
+    "name": "Diagram understanding",
+    "status": "Optional",
+    "note": "Attach a diagram in Vision mode with an image-capable endpoint."
+  },
+  {
+    "id": 243,
+    "name": "Automatic image annotations",
+    "status": "Planned",
+    "note": "No annotation writer."
+  },
+  {
+    "id": 244,
+    "name": "Camera translation",
+    "status": "Partial",
+    "note": "Capture a still and request translation from a suitable Vision model."
+  },
+  {
+    "id": 245,
+    "name": "Physical measurement",
+    "status": "Planned",
+    "note": "No camera calibration."
+  },
+  {
+    "id": 246,
+    "name": "Full-duplex conversation",
+    "status": "Planned",
+    "note": "Voice input and output are separate."
+  },
+  {
+    "id": 247,
+    "name": "Whisper mode",
+    "status": "Partial",
+    "note": "Settings → Voice can reduce playback volume. No whisper synthesis."
+  },
+  {
+    "id": 248,
+    "name": "Noise suppression",
+    "status": "Partial",
+    "note": "Voice memo requests noise suppression when the browser supports it. No custom noise reduction model."
+  },
+  {
+    "id": 249,
+    "name": "Speaker identification",
+    "status": "Planned",
+    "note": "No speaker enrollment."
+  },
+  {
+    "id": 250,
+    "name": "Voice authentication",
+    "status": "Planned",
+    "note": "No biometric authentication."
+  },
+  {
+    "id": 251,
+    "name": "Conversational timing",
+    "status": "Planned",
+    "note": "No turn-taking controller."
+  },
+  {
+    "id": 252,
+    "name": "Live subtitles",
+    "status": "Optional",
+    "note": "Interim transcripts appear during supported browser dictation."
+  },
+  {
+    "id": 253,
+    "name": "Pronunciation dictionary",
+    "status": "Included",
+    "note": "Voice preferences apply text substitutions before playback."
+  },
+  {
+    "id": 254,
+    "name": "Offline wake word",
+    "status": "Planned",
+    "note": "No always-on microphone service."
+  },
+  {
+    "id": 255,
+    "name": "Speaker separation",
+    "status": "Planned",
+    "note": "Local transcription does not perform diarization."
+  },
+  {
+    "id": 256,
+    "name": "Academic paper discovery",
+    "status": "Optional",
+    "note": "/papers retrieves Crossref publication metadata."
+  },
+  {
+    "id": 257,
+    "name": "Citation generation",
+    "status": "Optional",
+    "note": "/papers formats available title, year, author and DOI fields."
+  },
+  {
+    "id": 258,
+    "name": "Source credibility assessment",
+    "status": "Planned",
+    "note": "No automatic credibility rating."
+  },
+  {
+    "id": 259,
+    "name": "Contradiction detection",
+    "status": "Partial",
+    "note": "Evidence and Debate identify potential contradictions with a model. Conclusions need review."
+  },
+  {
+    "id": 260,
+    "name": "Research timelines",
+    "status": "Included",
+    "note": "/timeline orders lines containing ISO dates."
+  },
+  {
+    "id": 261,
+    "name": "PDF table extraction",
+    "status": "Optional",
+    "note": "/tables exports detected tables using pdfplumber."
+  },
+  {
+    "id": 262,
+    "name": "Dataset discovery",
+    "status": "Optional",
+    "note": "/datasets looks up public dataset metadata."
+  },
+  {
+    "id": 263,
+    "name": "Literature review",
+    "status": "Partial",
+    "note": "Combine /papers, documents and a model follow-up. No systematic search or screening engine."
+  },
+  {
+    "id": 264,
+    "name": "Evidence mapping",
+    "status": "Included",
+    "note": "/evidence indexes terms by attachment name and source line."
+  },
+  {
+    "id": 265,
+    "name": "Topic monitoring",
+    "status": "Partial",
+    "note": "Schedule /papers or /watch. Paper searches lack novelty filtering."
+  },
+  {
+    "id": 266,
+    "name": "Cloud provisioning",
+    "status": "Planned",
+    "note": "No infrastructure account or VM creation."
+  },
+  {
+    "id": 267,
+    "name": "Autoscaling",
+    "status": "Planned",
+    "note": "No elastic capacity manager."
+  },
+  {
+    "id": 268,
+    "name": "Distributed workers",
+    "status": "Planned",
+    "note": "Local threads only."
+  },
+  {
+    "id": 269,
+    "name": "GPU scheduler",
+    "status": "Planned",
+    "note": "No GPU orchestration."
+  },
+  {
+    "id": 270,
+    "name": "Automatic backups",
+    "status": "Included",
+    "note": "Enable BACKUP_DAYS for automatic daily SQLite copies and retention. Manual backups via run.py --backup."
+  },
+  {
+    "id": 271,
+    "name": "Cloud provider switching",
+    "status": "Planned",
+    "note": "No workload migration."
+  },
+  {
+    "id": 272,
+    "name": "Container orchestration",
+    "status": "Partial",
+    "note": "Individual test containers only. No cluster management."
+  },
+  {
+    "id": 273,
+    "name": "Service health",
+    "status": "Partial",
+    "note": "System status and optional host telemetry. No service fleet dashboard."
+  },
+  {
+    "id": 274,
+    "name": "Disaster recovery",
+    "status": "Partial",
+    "note": "Manual database restore and restart checks. No redundant failover."
+  },
+  {
+    "id": 275,
+    "name": "Idle resource shutdown",
+    "status": "Planned",
+    "note": "No infrastructure power controls."
+  },
+  {
+    "id": 276,
+    "name": "Gmail and Outlook",
+    "status": "Partial",
+    "note": "Read labels or message subjects with manually supplied access tokens."
+  },
+  {
+    "id": 277,
+    "name": "Telegram and Discord",
+    "status": "Optional",
+    "note": "/telegram and /discord require explicit approval for a configured destination."
+  },
+  {
+    "id": 278,
+    "name": "WhatsApp Business",
+    "status": "Planned",
+    "note": "No WhatsApp client."
+  },
+  {
+    "id": 279,
+    "name": "GitHub and GitLab",
+    "status": "Partial",
+    "note": "Read issues on GitHub and project listings on GitLab. No remote writes."
+  },
+  {
+    "id": 280,
+    "name": "Drive and OneDrive",
+    "status": "Partial",
+    "note": "/connect lists Google Drive or OneDrive metadata. No synchronization."
+  },
+  {
+    "id": 281,
+    "name": "Notion and Obsidian",
+    "status": "Partial",
+    "note": "Notion user list and Markdown file handling. No live vault connection."
+  },
+  {
+    "id": 282,
+    "name": "Spotify playback",
+    "status": "Planned",
+    "note": "No playback client."
+  },
+  {
+    "id": 283,
+    "name": "Smart home",
+    "status": "Partial",
+    "note": "Read configured Home Assistant states. No device commands."
+  },
+  {
+    "id": 284,
+    "name": "Maps and navigation",
+    "status": "Planned",
+    "note": "No interactive maps or route service."
+  },
+  {
+    "id": 285,
+    "name": "Office and Workspace",
+    "status": "Partial",
+    "note": "Selected file formats and read-only service endpoints. No native collaborative editing."
+  },
+  {
+    "id": 286,
+    "name": "Holographic avatar",
+    "status": "Partial",
+    "note": "Interactive particle core, without human rig or spatial display."
+  },
+  {
+    "id": 287,
+    "name": "Particle neural sphere",
+    "status": "Included",
+    "note": "Thousands of projected points respond to pointer movement and speech input state."
+  },
+  {
+    "id": 288,
+    "name": "Dynamic lighting",
+    "status": "Partial",
+    "note": "Voice memo amplitude changes the particle core behind the dialog. No ambient microphone monitoring."
+  },
+  {
+    "id": 289,
+    "name": "Physics-based transitions",
+    "status": "Planned",
+    "note": "No physical simulation engine."
+  },
+  {
+    "id": 290,
+    "name": "3D memory map",
+    "status": "Included",
+    "note": "Rotate and inspect up to 55 project notes and their shared terms."
+  },
+  {
+    "id": 291,
+    "name": "System telemetry",
+    "status": "Partial",
+    "note": "/telemetry reads CPU, memory, disk and uptime. No streaming GPU charts."
+  },
+  {
+    "id": 292,
+    "name": "Cinematic task transitions",
+    "status": "Planned",
+    "note": "No task cutscenes."
+  },
+  {
+    "id": 293,
+    "name": "Shader engine",
+    "status": "Planned",
+    "note": "No custom shader editor."
+  },
+  {
+    "id": 294,
+    "name": "AR workspace",
+    "status": "Planned",
+    "note": "No augmented reality runtime."
+  },
+  {
+    "id": 295,
+    "name": "VR control room",
+    "status": "Planned",
+    "note": "No virtual reality runtime."
+  },
+  {
+    "id": 296,
+    "name": "Autonomous project manager",
+    "status": "Partial",
+    "note": "Blueprint, linked tasks and project summaries support management. No autonomous assignment and delivery."
+  },
+  {
+    "id": 297,
+    "name": "Personal AI operating system",
+    "status": "Partial",
+    "note": "File workspace, model tools and editor. No operating system or unrestricted terminal."
+  },
+  {
+    "id": 298,
+    "name": "AI Council",
+    "status": "Optional",
+    "note": "Orion, Forge and Apollo make proposals. A coordinator synthesizes them. Debate adds peer critique."
+  },
+  {
+    "id": 299,
+    "name": "Workflow generator",
+    "status": "Partial",
+    "note": "/workflow drafts steps for recognized phrases. Visual editor supports review, runs and scheduling."
+  },
+  {
+    "id": 300,
+    "name": "Persistent digital assistant",
+    "status": "Partial",
+    "note": "Local background workers, memory and schedules. No always-on hosting or cross-device sync."
+  },
+  {
+    "id": 301,
+    "name": "Numerical verification",
+    "status": "Included",
+    "note": "/verify recalculates arithmetic equalities and checks numeric values against the supplied lines."
+  },
+  {
+    "id": 302,
+    "name": "Answer validation",
+    "status": "Included",
+    "note": "/verify and Verified mode evaluate claims. Master can also require specific output text."
+  },
+  {
+    "id": 303,
+    "name": "Hallucination detection",
+    "status": "Included",
+    "note": "Flags unsupported numeric, wording and negation changes against attached evidence. Heuristic with false positives and missed contradictions."
+  },
+  {
+    "id": 304,
+    "name": "Evidence-linked responses",
+    "status": "Included",
+    "note": "/lookup and Verified responses identify the source filename, line number and matching text."
+  },
+  {
+    "id": 305,
+    "name": "Structured data reasoning",
+    "status": "Included",
+    "note": "/reportdata groups CSV records, filters rows and computes aggregates. /query handles tables."
+  },
+  {
+    "id": 306,
+    "name": "Automatic model escalation",
+    "status": "Optional",
+    "note": "Verified with Auto escalates unresolved checks to up to three configured models."
+  },
+  {
+    "id": 307,
+    "name": "Answer regeneration",
+    "status": "Optional",
+    "note": "Verified prompts for one extractive correction per model after a failed source check."
+  },
+  {
+    "id": 308,
+    "name": "Semantic answer cache",
+    "status": "Included",
+    "note": "Verified reuses successful checks for normalized phrases and common synonyms for 24 hours, scoped to project, model choice, masking rules and source revisions."
+  },
+  {
+    "id": 309,
+    "name": "Multi-stage verification",
+    "status": "Included",
+    "note": "Verified ranks evidence, selects passages, checks each claim, then records an audit. Optional models add correction passes."
+  },
+  {
+    "id": 310,
+    "name": "Accuracy dashboard",
+    "status": "Included",
+    "note": "Studio → Quality charts claim coverage by model with links to the underlying checks. This score measures evidence overlap."
+  },
+  {
+    "id": 311,
+    "name": "Mission deadlines",
+    "status": "Included",
+    "note": "Set a deadline in Master. Expired missions stop starting steps, including during approval waits."
+  },
+  {
+    "id": 312,
+    "name": "Dynamic sub-agent creation",
+    "status": "Optional",
+    "note": "An ask step can instantiate a temporary named specialist with role instructions for one model call."
+  },
+  {
+    "id": 313,
+    "name": "Background task queues",
+    "status": "Included",
+    "note": "SQLite queue, background workers, priorities, schedules, pause and cancellation."
+  },
+  {
+    "id": 314,
+    "name": "Dependency-aware execution",
+    "status": "Included",
+    "note": "Master orders steps by prerequisites and references. The queue waits for required missions."
+  },
+  {
+    "id": 315,
+    "name": "Automatic task delegation",
+    "status": "Included",
+    "note": "Assigns a specialist by tool, with manual overrides. The role directs model calls and labels deterministic tools."
+  },
+  {
+    "id": 316,
+    "name": "Execution time estimation",
+    "status": "Included",
+    "note": "Dry run estimates sequential execution time from prior durations or defaults."
+  },
+  {
+    "id": 317,
+    "name": "Task cancellation recovery",
+    "status": "Included",
+    "note": "Recover a cancelled Master, Workflow or Independent run from a safe checkpoint after its worker exits."
+  },
+  {
+    "id": 318,
+    "name": "Dry-run mode",
+    "status": "Included",
+    "note": "Preview the graph, role assignments, planned writes, risks and call counts without executing actions."
+  },
+  {
+    "id": 319,
+    "name": "Conditional workflows",
+    "status": "Included",
+    "note": "Master when conditions test a prior result for a substring and skip unmatched branches."
+  },
+  {
+    "id": 320,
+    "name": "Workflow loops",
+    "status": "Included",
+    "note": "Master repeat runs up to eight iterations per step with an index and a total bound of 64."
+  },
+  {
+    "id": 321,
+    "name": "Automatic tab grouping",
+    "status": "Optional",
+    "note": "VenomDive extension → Tabs groups unpinned tabs by host on demand with optional browser permission."
+  },
+  {
+    "id": 322,
+    "name": "Browser session bookmarks",
+    "status": "Optional",
+    "note": "Save, restore and delete non-private HTTP and HTTPS tab lists in the extension options page."
+  },
+  {
+    "id": 323,
+    "name": "Visual website comparison",
+    "status": "Optional",
+    "note": "Attach two website screenshots for /visualdiff or /regression. Requires Pillow."
+  },
+  {
+    "id": 324,
+    "name": "Shopping cart management",
+    "status": "Included",
+    "note": "Studio → Quality stores a project shopping list with quantity, prices and totals. Checkout is manual."
+  },
+  {
+    "id": 325,
+    "name": "Product availability alerts",
+    "status": "Optional",
+    "note": "Schedule /stock for an approved public URL. Text matching sends a project alert when availability changes."
+  },
+  {
+    "id": 326,
+    "name": "Automatic coupon comparison",
+    "status": "Included",
+    "note": "Ranks supplied percentage and fixed coupon rules after applying minimum-spend and maximum-discount limits."
+  },
+  {
+    "id": 327,
+    "name": "Website translation overlays",
+    "status": "Optional",
+    "note": "Translate es, fr or hi overlays translated text on supported English page elements. Browser model or limited local UI dictionary. Original restores it."
+  },
+  {
+    "id": 328,
+    "name": "Interactive form completion with review",
+    "status": "Included",
+    "note": "VenomDive Fill previews named edits and checks each control before applying an approved value."
+  },
+  {
+    "id": 329,
+    "name": "Multi-website research comparison",
+    "status": "Optional",
+    "note": "/webcompare extracts titles, summaries, prices and shared words from two to five allowed HTTPS pages."
+  },
+  {
+    "id": 330,
+    "name": "Browser task recording and replay",
+    "status": "Included",
+    "note": "VenomDive Record, End record and Replay keep up to eight approved label-based actions in memory and repeat the reviews."
+  },
+  {
+    "id": 331,
+    "name": "AI pair programming",
+    "status": "Optional",
+    "note": "/develop uses the selected model to propose a source revision, review findings and a diff."
+  },
+  {
+    "id": 332,
+    "name": "Live code suggestions",
+    "status": "Included",
+    "note": "Studio → Code checks edits and suggests project symbols. /infer supplies additional local feedback."
+  },
+  {
+    "id": 333,
+    "name": "Repository-wide refactoring",
+    "status": "Included",
+    "note": "Rename across supported workspace source files with a diff, change fingerprint and atomic apply. Python uses tokens. Other supported languages use word boundaries."
+  },
+  {
+    "id": 334,
+    "name": "Automatic environment setup",
+    "status": "Included",
+    "note": "setup_local.py creates an isolated environment, installs selected extras and tests a scratch database."
+  },
+  {
+    "id": 335,
+    "name": "Visual code changes",
+    "status": "Included",
+    "note": "The editor compares revisions and renders added and removed lines. /develop also writes a diff."
+  },
+  {
+    "id": 336,
+    "name": "Git branch management",
+    "status": "Optional",
+    "note": "Local Git checkpoints, branch listing, creation, switching and restoring tracked project sources require Git."
+  },
+  {
+    "id": 337,
+    "name": "Build error intelligence",
+    "status": "Included",
+    "note": "/buildfix uses build output, known error patterns and source locations to suggest fixes."
+  },
+  {
+    "id": 338,
+    "name": "Automatic test generation",
+    "status": "Included",
+    "note": "/testgen generates Python unittests from supported functions, doctests and simple arithmetic. Review assertions before use."
+  },
+  {
+    "id": 339,
+    "name": "Application crash analysis",
+    "status": "Included",
+    "note": "/buildfix reads a supplied crash log or traceback and links supported error locations to code."
+  },
+  {
+    "id": 340,
+    "name": "One-click project export",
+    "status": "Included",
+    "note": "Files → Download project files exports current asset versions in a ZIP. Full database backup is separate."
+  },
+  {
+    "id": 341,
+    "name": "Living AI core",
+    "status": "Included",
+    "note": "The dashboard core animates a projected point cloud with activity-driven movement."
+  },
+  {
+    "id": 342,
+    "name": "Neural connections",
+    "status": "Included",
+    "note": "Nearby points in the core are joined with animated lines. This is an activity visualization."
+  },
+  {
+    "id": 343,
+    "name": "Interactive command wheel",
+    "status": "Included",
+    "note": "Alt K opens the eight-section Studio command wheel."
+  },
+  {
+    "id": 344,
+    "name": "Transparent terminal",
+    "status": "Included",
+    "note": "Alt T opens a translucent terminal for registered agent commands and recent history."
+  },
+  {
+    "id": 345,
+    "name": "Dynamic wallpapers",
+    "status": "Included",
+    "note": "Studio → Workspace selects animated Aurora, Dusk or Ocean backgrounds or disables them."
+  },
+  {
+    "id": 346,
+    "name": "Agent status indicators",
+    "status": "Included",
+    "note": "Mission and service indicators reflect queued, running, waiting, completed and failed states."
+  },
+  {
+    "id": 347,
+    "name": "Detachable panels",
+    "status": "Included",
+    "note": "Open the current Studio panel in a separate browser window with the same workspace selected."
+  },
+  {
+    "id": 348,
+    "name": "Mini assistant mode",
+    "status": "Included",
+    "note": "VenomDive exposes a compact floating controller with commands, focus and pause."
+  },
+  {
+    "id": 349,
+    "name": "Interactive execution timeline",
+    "status": "Included",
+    "note": "Activity shows individual execution events. Studio also opens missions from the status strip."
+  },
+  {
+    "id": 350,
+    "name": "Live workspace minimap",
+    "status": "Included",
+    "note": "Studio's vertical section markers track visible panels and scroll to the selected panel."
+  },
+  {
+    "id": 351,
+    "name": "Native Android app",
+    "status": "Optional",
+    "note": "Native Android Java client, manifest, resources, build script and signed preview APK. Requires a running companion server."
+  },
+  {
+    "id": 352,
+    "name": "Android home-screen widgets",
+    "status": "Optional",
+    "note": "Add the Venom Agent home widget for the last synced status and a shortcut to the app."
+  },
+  {
+    "id": 353,
+    "name": "Telegram Mini App dashboard",
+    "status": "Optional",
+    "note": "The companion serves a Telegram Mini App. Signed owner launches can monitor missions, submit tasks and hand off notes."
+  },
+  {
+    "id": 354,
+    "name": "Telegram voice commands",
+    "status": "Optional",
+    "note": "Private Telegram voice messages use local faster-whisper weights for plan and calculation commands."
+  },
+  {
+    "id": 355,
+    "name": "Telegram mission progress notifications",
+    "status": "Optional",
+    "note": "An opt-in bot listener sends mission status changes to the configured Telegram owner."
+  },
+  {
+    "id": 356,
+    "name": "Remote approval via Telegram",
+    "status": "Optional",
+    "note": "Private owner-only approval buttons check the current pending action and reject stale callbacks."
+  },
+  {
+    "id": 357,
+    "name": "Android share menu",
+    "status": "Optional",
+    "note": "Android accepts shared text and images into the native companion for review."
+  },
+  {
+    "id": 358,
+    "name": "Mobile document scanner",
+    "status": "Optional",
+    "note": "Camera or supplied image to /scan for contrast enhancement and optional four-corner correction. Requires Pillow on the host."
+  },
+  {
+    "id": 359,
+    "name": "Cross-device clipboard",
+    "status": "Optional",
+    "note": "Manually send and receive project text with a paired device. Clipboard reads expire after ten minutes."
+  },
+  {
+    "id": 360,
+    "name": "Desktop mission monitoring from Android",
+    "status": "Optional",
+    "note": "Pair with monitor access to view recent server missions and open their results on Android."
+  },
+  {
+    "id": 361,
+    "name": "Temporary sessions",
+    "status": "Included",
+    "note": "run.py --temporary creates a clean, disposable workspace with automatic backups and remote services disabled."
+  },
+  {
+    "id": 362,
+    "name": "Application-specific permissions",
+    "status": "Included",
+    "note": "Add tool names or app aliases such as app:editor to project restrictions in Privacy."
+  },
+  {
+    "id": 363,
+    "name": "Privacy zones",
+    "status": "Included",
+    "note": "Mask literal phrases in outgoing model text and hide selected rectangles in VenomDive still frames before export."
+  },
+  {
+    "id": 364,
+    "name": "Budget enforcement",
+    "status": "Included",
+    "note": "Runtime enforces call limits and a conservative rolling text-model spend estimate using configured prices. Image requests are blocked under a price cap."
+  },
+  {
+    "id": 365,
+    "name": "Network destination permissions",
+    "status": "Included",
+    "note": "Restrict model and tool network hosts per project, in addition to the operator's web allowlist."
+  },
+  {
+    "id": 366,
+    "name": "Action preview",
+    "status": "Included",
+    "note": "Approval cards, Master dry runs and VenomDive show the proposed operation before execution."
+  },
+  {
+    "id": 367,
+    "name": "Session isolation",
+    "status": "Included",
+    "note": "Each project has scoped records. Temporary mode uses a separate database. The owner controls all projects."
+  },
+  {
+    "id": 368,
+    "name": "Automatic inactivity locking",
+    "status": "Included",
+    "note": "Configure inactivity minutes in Privacy to clear this tab's session key and return to the connection screen."
+  },
+  {
+    "id": 369,
+    "name": "Device authorization dashboard",
+    "status": "Included",
+    "note": "Issue scoped companion keys, see last use and expiry, and revoke access per project."
+  },
+  {
+    "id": 370,
+    "name": "Encrypted backups",
+    "status": "Optional",
+    "note": "Privacy exports an encrypted whole-database backup. restore.py validates and restores it in a new folder. Requires cryptography and SQLite serialization support."
+  },
+  {
+    "id": 371,
+    "name": "Agent Builder Studio",
+    "status": "Included",
+    "note": "Studio → Knowledge and Agents let you create, customize, package, inspect and install instruction-based agents."
+  },
+  {
+    "id": 372,
+    "name": "Autonomous Development Studio",
+    "status": "Optional",
+    "note": "Studio → Code uses /develop for candidate edits, static checking, a correction attempt, diffs and Python test generation. Review and apply locally."
+  },
+  {
+    "id": 373,
+    "name": "Personal Cloud Computer",
+    "status": "Optional",
+    "note": "cloud/ supplies a self-hosted Docker desktop with Firefox, a terminal, persistent project storage and a private noVNC connection."
+  },
+  {
+    "id": 374,
+    "name": "AI Intelligence Router",
+    "status": "Optional",
+    "note": "Adaptive Auto routing uses recorded success and latency, subject to configured role preferences and available providers."
+  },
+  {
+    "id": 375,
+    "name": "Master Mission Mode",
+    "status": "Included",
+    "note": "Master plans, assigns, checks and commits a bounded mission graph, with optional model steps and review gates."
+  },
+  {
+    "id": 376,
+    "name": "Action impact scoring",
+    "status": "Included",
+    "note": "Master assigns a visible impact score using the operation category and checkpoint policy."
+  },
+  {
+    "id": 377,
+    "name": "Decision simulation",
+    "status": "Included",
+    "note": "/decide runs 2,000 reproducible gain or loss trials per supplied scenario and ranks the results."
+  },
+  {
+    "id": 378,
+    "name": "Assumption tracker",
+    "status": "Included",
+    "note": "Master saves a project assumption list for inspection and editing."
+  },
+  {
+    "id": 379,
+    "name": "Constraint solver",
+    "status": "Included",
+    "note": "/solve searches subsets of up to 16 options under budget, exclusion, required-item and dependency constraints."
+  },
+  {
+    "id": 380,
+    "name": "Conflict resolution",
+    "status": "Included",
+    "note": "Resolve contradictory notes in Knowledge, reopen older values, or model mutually exclusive choices with /solve."
+  },
+  {
+    "id": 381,
+    "name": "Priority inheritance",
+    "status": "Included",
+    "note": "Higher priority propagates to prerequisites within Master and when enqueuing dependent missions."
+  },
+  {
+    "id": 382,
+    "name": "Resource forecasting",
+    "status": "Included",
+    "note": "/forecast estimates time and model token use from recent successful work and call records."
+  },
+  {
+    "id": 383,
+    "name": "Opportunity detection",
+    "status": "Included",
+    "note": "The overview and /forecast identify repeated prompts as automation candidates."
+  },
+  {
+    "id": 384,
+    "name": "Decision checkpoints",
+    "status": "Included",
+    "note": "Master pauses at checkpoint steps and displays their definition before continuation."
+  },
+  {
+    "id": 385,
+    "name": "Strategy switching",
+    "status": "Included",
+    "note": "A failing read-only step may switch to an explicit fallback and repeat its output check."
+  },
+  {
+    "id": 386,
+    "name": "Duplicate action prevention",
+    "status": "Included",
+    "note": "Project request IDs deduplicate submissions. Master rejects duplicate output paths and records completed steps."
+  },
+  {
+    "id": 387,
+    "name": "Infinite loop detection",
+    "status": "Included",
+    "note": "Cycle detection, iteration limits and repeated tool-call checks stop unbounded execution."
+  },
+  {
+    "id": 388,
+    "name": "Automatic retry timing",
+    "status": "Included",
+    "note": "Master retries recoverable read failures up to three times at exponentially increasing intervals."
+  },
+  {
+    "id": 389,
+    "name": "Partial execution recovery",
+    "status": "Included",
+    "note": "Resume safe checkpoints and retry only failed Independent actions. Indeterminate external writes require review."
+  },
+  {
+    "id": 390,
+    "name": "State consistency checker",
+    "status": "Included",
+    "note": "Quality → Check workspace checks SQLite integrity, asset digests, task chains, mission files and approvals."
+  },
+  {
+    "id": 391,
+    "name": "Transaction-based execution",
+    "status": "Included",
+    "note": "Master stages text writes, checks file versions and commits them in one SQLite transaction. External calls remain outside it."
+  },
+  {
+    "id": 392,
+    "name": "Precondition verification",
+    "status": "Included",
+    "note": "Prerequisites, required file existence and required input text are checked before execution."
+  },
+  {
+    "id": 393,
+    "name": "Post-execution testing",
+    "status": "Included",
+    "note": "Master must conditions validate each step result. Static QA and screenshot checks are separate tools."
+  },
+  {
+    "id": 394,
+    "name": "Execution timeout manager",
+    "status": "Included",
+    "note": "Mission time limits stop subsequent steps and bound model calls. In-flight OS or network operations may finish."
+  },
+  {
+    "id": 395,
+    "name": "Failure isolation",
+    "status": "Included",
+    "note": "Independent and unrelated Master branches keep separate outcomes so a failed step need not stop unrelated work."
+  },
+  {
+    "id": 396,
+    "name": "Memory sources",
+    "status": "Included",
+    "note": "Notes store origin text, creation or update time, and optional mission references."
+  },
+  {
+    "id": 397,
+    "name": "Conflicting memory detection",
+    "status": "Included",
+    "note": "Detects conflicting structured facts written as key = value, key followed by a colon, or key is value."
+  },
+  {
+    "id": 398,
+    "name": "Outdated information identification",
+    "status": "Included",
+    "note": "Flags notes older than 90 days and those within a week of expiry. Automatic model context omits these."
+  },
+  {
+    "id": 399,
+    "name": "Memory importance decay",
+    "status": "Included",
+    "note": "Relevance scoring halves a note's importance every 60 days while preserving its original rank."
+  },
+  {
+    "id": 400,
+    "name": "Memory relationship visualization",
+    "status": "Included",
+    "note": "Knowledge → Connections visualizes associations between project memories."
+  },
+  {
+    "id": 401,
+    "name": "Selective memory sharing between agents",
+    "status": "Included",
+    "note": "Restrict individual notes to selected agent roles for automatic context and recall."
+  },
+  {
+    "id": 402,
+    "name": "Memory import and export",
+    "status": "Included",
+    "note": "Export notes as JSON or merge a package of up to 500 records with duplicate checks."
+  },
+  {
+    "id": 403,
+    "name": "Memory revision history",
+    "status": "Included",
+    "note": "Editing a note appends a revision. Inspect and restore revisions from Knowledge. Deleting a note removes its history."
+  },
+  {
+    "id": 404,
+    "name": "Context-dependent personality preferences",
+    "status": "Included",
+    "note": "Store style instructions by role, or override them with a role and mode pair."
+  },
+  {
+    "id": 405,
+    "name": "Automatic project knowledge summaries",
+    "status": "Included",
+    "note": "The project knowledge summary combines current tasks, files, non-conflicting shared notes and review flags."
+  },
+  {
+    "id": 406,
+    "name": "Autonomous QA engineer",
+    "status": "Included",
+    "note": "/qa automatically checks project code for supported syntax, merge markers, common Python issues and architecture rules. Execution tests are separate."
+  },
+  {
+    "id": 407,
+    "name": "Visual regression engine",
+    "status": "Optional",
+    "note": "/regression compares two screenshots with a configurable changed-pixel threshold. Requires Pillow."
+  },
+  {
+    "id": 408,
+    "name": "Dependency health dashboard",
+    "status": "Included",
+    "note": "Code → Dependency status checks requirements.txt against installed Python packages. Version constraints use packaging when installed."
+  },
+  {
+    "id": 409,
+    "name": "API mock server",
+    "status": "Included",
+    "note": "Code creates and removes keyed loopback JSON mock routes with an HTTP response code."
+  },
+  {
+    "id": 410,
+    "name": "Database relationship visualizer",
+    "status": "Included",
+    "note": "Code → Inspect tables infers relationships from id and matching table_id columns on CSV or JSON imports."
+  },
+  {
+    "id": 411,
+    "name": "Natural language SQL",
+    "status": "Included",
+    "note": "/query translates supported list, filter and aggregation phrases to parameterized SELECT queries on temporary tables."
+  },
+  {
+    "id": 412,
+    "name": "Automatic changelog tracking",
+    "status": "Included",
+    "note": "Every new workspace file revision records a change. /changes and Studio show the history."
+  },
+  {
+    "id": 413,
+    "name": "Code ownership mapping",
+    "status": "Optional",
+    "note": "The Git owners view counts attributed lines by author in the local repository. Requires Git."
+  },
+  {
+    "id": 414,
+    "name": "Offline development environment",
+    "status": "Included",
+    "note": "Edit, compare, version and check local workspace code offline. Git and sandbox execution require extra tools."
+  },
+  {
+    "id": 415,
+    "name": "Architecture violation detection",
+    "status": "Included",
+    "note": "Detect forbidden imports using path-prefix and import-prefix rules for Python and supported JavaScript syntax."
+  },
+  {
+    "id": 416,
+    "name": "Cross-device task handoff",
+    "status": "Optional",
+    "note": "Handoff messages open as editable drafts in the target workspace. Requires a connected client."
+  },
+  {
+    "id": 417,
+    "name": "Notification synchronization",
+    "status": "Optional",
+    "note": "Mission state and recent alerts synchronize through polling while a companion is open. Android notifications require OS permission."
+  },
+  {
+    "id": 418,
+    "name": "Battery-aware execution",
+    "status": "Optional",
+    "note": "Android checks battery charge and adapts refresh timing. Supported browsers also reduce background work on low battery."
+  },
+  {
+    "id": 419,
+    "name": "Network-aware operation",
+    "status": "Included",
+    "note": "Connection-aware refresh and retry in the dashboard. The Android companion also checks network availability."
+  },
+  {
+    "id": 420,
+    "name": "Device capability detection",
+    "status": "Included",
+    "note": "Devices reports host, runtime, dependency and browser API availability. Detection does not grant permissions."
+  },
+  {
+    "id": 421,
+    "name": "Offline mission queue",
+    "status": "Included",
+    "note": "Keep up to 20 pending dashboard missions after confirmation and resubmit on reconnect. Android has a persistent foreground retry queue."
+  },
+  {
+    "id": 422,
+    "name": "Bluetooth device integration",
+    "status": "Optional",
+    "note": "Devices reads battery percentage from a user-selected Web Bluetooth peripheral with the standard Battery Service."
+  },
+  {
+    "id": 423,
+    "name": "Desktop system tray integration",
+    "status": "Optional",
+    "note": "TRAY=1 starts an optional pystray menu for the dashboard and VenomDive on supported desktops."
+  },
+  {
+    "id": 424,
+    "name": "Android Quick Settings tile",
+    "status": "Optional",
+    "note": "Android Quick Settings tile opens the native companion after the tile is added."
+  },
+  {
+    "id": 425,
+    "name": "Global keyboard shortcuts",
+    "status": "Optional",
+    "note": "GLOBAL_KEYS=1 enables Ctrl Alt V and Ctrl Alt D with pynput on supported desktops. In-app shortcuts work independently."
+  },
+  {
+    "id": 426,
+    "name": "Storyboard generation",
+    "status": "Optional",
+    "note": "/storyboard produces numbered illustrated panels and a shot list from text beats with Pillow."
+  },
+  {
+    "id": 427,
+    "name": "Intelligent scene composition",
+    "status": "Optional",
+    "note": "The storyboard chooses framing, light and placement from scene cues. /thumbnail places text over the quieter half of an image."
+  },
+  {
+    "id": 428,
+    "name": "Consistent original characters",
+    "status": "Optional",
+    "note": "A name deterministically selects the same original illustrated character design and color across storyboard panels and runs."
+  },
+  {
+    "id": 429,
+    "name": "Automatic video subtitles",
+    "status": "Optional",
+    "note": "/captions produces an SRT attachment from speech using a locally installed faster-whisper model."
+  },
+  {
+    "id": 430,
+    "name": "Video scene detection",
+    "status": "Optional",
+    "note": "/scenes uses FFmpeg to find scene changes and exports a timestamp CSV."
+  },
+  {
+    "id": 431,
+    "name": "Background removal",
+    "status": "Optional",
+    "note": "/cutout removes an edge-connected background with tolerance. Optional rembg enables segmentation."
+  },
+  {
+    "id": 432,
+    "name": "Thumbnail generation",
+    "status": "Optional",
+    "note": "/thumbnail crops an image and composes a title on a 1280 × 720 cover with Pillow."
+  },
+  {
+    "id": 433,
+    "name": "Interactive infographics",
+    "status": "Included",
+    "note": "/infographic converts a two-column CSV into a standalone interactive HTML bar chart."
+  },
+  {
+    "id": 434,
+    "name": "Color palette extraction",
+    "status": "Optional",
+    "note": "/palette extracts dominant colors and produces a swatch sheet and hex codes with Pillow."
+  },
+  {
+    "id": 435,
+    "name": "Brand identity generation",
+    "status": "Optional",
+    "note": "/brand generates a monogram, visual identity sheet and machine-readable color specification with Pillow."
+  },
+  {
+    "id": 436,
+    "name": "Split workspace profiles",
+    "status": "Included",
+    "note": "Switch projects or detach panels in separate windows. Profiles separate data and preferences under one owner."
+  },
+  {
+    "id": 437,
+    "name": "Workspace snapshots",
+    "status": "Included",
+    "note": "Snapshot current files, roles, tasks, notes and selected preferences. Restore into a new project."
+  },
+  {
+    "id": 438,
+    "name": "Project health score",
+    "status": "Included",
+    "note": "Project health averages available task completion, mission success and memory freshness indicators."
+  },
+  {
+    "id": 439,
+    "name": "Interactive dependency tree",
+    "status": "Included",
+    "note": "Expand task dependencies in the overview tree and navigate to their task controls."
+  },
+  {
+    "id": 440,
+    "name": "Universal drag and drop",
+    "status": "Included",
+    "note": "Drop local files across dashboard views for review and upload. Reorder workflow steps by dragging."
+  },
+  {
+    "id": 441,
+    "name": "Command history suggestions",
+    "status": "Included",
+    "note": "Type in the composer for matching past commands. The Studio terminal recalls recent input."
+  },
+  {
+    "id": 442,
+    "name": "Custom dashboard widgets",
+    "status": "Included",
+    "note": "Select built-in dashboard widgets per project and save the layout."
+  },
+  {
+    "id": 443,
+    "name": "Live collaboration cursors",
+    "status": "Optional",
+    "note": "Canvas polls shared cursor positions for up to 30 active participants. Open another session or a paired browser to collaborate."
+  },
+  {
+    "id": 444,
+    "name": "Collaborative annotations",
+    "status": "Included",
+    "note": "Click the project canvas to leave a positioned annotation. Collaborating clients receive saved annotations on refresh."
+  },
+  {
+    "id": 445,
+    "name": "Workspace templates",
+    "status": "Included",
+    "note": "Launch, Development, Research and Design templates create projects with linked tasks and a starter file."
+  },
+  {
+    "id": 446,
+    "name": "Agent Studio",
+    "status": "Included",
+    "note": "Studio combines agent design, local roles, style overrides, sharing, model routing and mission controls."
+  },
+  {
+    "id": 447,
+    "name": "Intelligent Model Fusion",
+    "status": "Optional",
+    "note": "Fusion uses two to four models on Auto, ranks candidates by evidence or overlap, then requests a synthesis."
+  },
+  {
+    "id": 448,
+    "name": "Agent Marketplace",
+    "status": "Included",
+    "note": "A workspace-local marketplace includes starter agents, review, install, publish and JSON exchange. No public registry is hosted."
+  },
+  {
+    "id": 449,
+    "name": "Autonomous Mission Control Center",
+    "status": "Included",
+    "note": "Studio and Activity show active missions, queue links, deadlines, reviews, recovery, task dependencies, project health and repeated work."
+  },
+  {
+    "id": 450,
+    "name": "Evolution Engine",
+    "status": "Planned",
+    "note": "No model training or automatic rewrites."
+  },
+  {
+    "id": 451,
+    "name": "VenomDive command strip",
+    "status": "Included",
+    "note": "Open the integrated controller on a dashboard page with Alt V or use VenomDive in the sidebar."
+  },
+  {
+    "id": 452,
+    "name": "Current-tab browser extension",
+    "status": "Optional",
+    "note": "Optional unpacked Chromium extension runs in the tab you activate using activeTab and scripting."
+  },
+  {
+    "id": 453,
+    "name": "Control picker",
+    "status": "Included",
+    "note": "Targets lists up to 150 named controls and supports selecting an item by its displayed number."
+  },
+  {
+    "id": 454,
+    "name": "Local phrase matching",
+    "status": "Included",
+    "note": "Find my settings and similar phrases can highlight a uniquely matching label without a model."
+  },
+  {
+    "id": 455,
+    "name": "Live highlight",
+    "status": "Included",
+    "note": "An outlined caption tracks the selected element while it remains on the page."
+  },
+  {
+    "id": 456,
+    "name": "Reviewed click",
+    "status": "Included",
+    "note": "A confirmed click runs once on the selected element. A click does not guarantee a website outcome."
+  },
+  {
+    "id": 457,
+    "name": "Reviewed text entry",
+    "status": "Included",
+    "note": "Preview the new value before replacing a plain text or search field or a text area."
+  },
+  {
+    "id": 458,
+    "name": "Text undo",
+    "status": "Included",
+    "note": "Revert the last edit after review while the same field still has the value that was inserted."
+  },
+  {
+    "id": 459,
+    "name": "Stale target detection",
+    "status": "Included",
+    "note": "Review again if a label, destination, field value or target node has changed."
+  },
+  {
+    "id": 460,
+    "name": "Dive command chains",
+    "status": "Included",
+    "note": "Separate up to eight actions with then. Confirm each click and edit."
+  },
+  {
+    "id": 461,
+    "name": "In-page navigation",
+    "status": "Included",
+    "note": "Find page text and scroll up, down, to the top or to the bottom."
+  },
+  {
+    "id": 462,
+    "name": "Session interruption",
+    "status": "Included",
+    "note": "Pause, cancel a pending step with Esc or press Esc twice to close. Submitted missions have their own controls."
+  },
+  {
+    "id": 463,
+    "name": "Tab action history",
+    "status": "Included",
+    "note": "Inspect the last 20 local action messages during the current controller session."
+  },
+  {
+    "id": 464,
+    "name": "Voice commands and reading",
+    "status": "Optional",
+    "note": "Use available browser speech recognition to dictate commands and speech synthesis to read selected text."
+  },
+  {
+    "id": 465,
+    "name": "Reviewed model guidance",
+    "status": "Optional",
+    "note": "In the dashboard, send a question and control names after review. The model can suggest a highlight only."
+  },
+  {
+    "id": 466,
+    "name": "Controller mission launch",
+    "status": "Included",
+    "note": "Run /brief or another Agent mission from the dashboard controller after confirmation."
+  },
+  {
+    "id": 467,
+    "name": "Practice notebook",
+    "status": "Included",
+    "note": "Try commands on the Title and Note fields. Save real Markdown revisions in Files."
+  },
+  {
+    "id": 468,
+    "name": "Live screen preview",
+    "status": "Optional",
+    "note": "Request a single shared surface with browser permission. No live feed goes to the model."
+  },
+  {
+    "id": 469,
+    "name": "Freeze and release",
+    "status": "Optional",
+    "note": "Freeze one frame and stop all tracks of the shared stream."
+  },
+  {
+    "id": 470,
+    "name": "Screenshot markup",
+    "status": "Included",
+    "note": "Open an image and place up to 20 numbered markers. Undo or clear marks before saving."
+  },
+  {
+    "id": 471,
+    "name": "Saved captures",
+    "status": "Included",
+    "note": "Store a marked frame as a JPEG in Dive frames under Files."
+  },
+  {
+    "id": 472,
+    "name": "Vision draft",
+    "status": "Optional",
+    "note": "Prepare an unsent Vision request with the saved frame. Starting it requires a suitable model."
+  },
+  {
+    "id": 473,
+    "name": "Independent command mode",
+    "status": "Included",
+    "note": "Preserve successful results and skip commands that require a missing previous output."
+  },
+  {
+    "id": 474,
+    "name": "Recovery shortcuts",
+    "status": "Included",
+    "note": "/preflight previews commands, /recover lists incomplete runs and Review incomplete steps prepares a new draft."
+  },
+  {
+    "id": 475,
+    "name": "Verified expense follow-ups",
+    "status": "Included",
+    "note": "Use exact cents for supported totals, highest, lowest and ties. Consult the event for the saved source revision."
+  },
+  {
+    "id": 476,
+    "name": "Ghost Cursor",
+    "status": "Included",
+    "note": "Open VenomDive and use Ghost Save note to preview a pointer without clicking."
+  },
+  {
+    "id": 477,
+    "name": "Website Layout Adaptation",
+    "status": "Included",
+    "note": "Learned targets use labels and stable attributes to suggest replacements. Select and confirm a changed target."
+  },
+  {
+    "id": 478,
+    "name": "Cross-Tab Workflows",
+    "status": "Optional",
+    "note": "Use the desktop Chromium extension options to queue up to eight commands across tabs with VenomDive already active. Check each step."
+  },
+  {
+    "id": 479,
+    "name": "Visual Action Path",
+    "status": "Included",
+    "note": "Use Path Title then Save note for a numbered route preview. Esc dismisses the overlay."
+  },
+  {
+    "id": 480,
+    "name": "Smart Waiting",
+    "status": "Included",
+    "note": "Wait ready and Wait for Title poll visible controls and busy indicators for up to 15 seconds."
+  },
+  {
+    "id": 481,
+    "name": "Browser Workspace Profiles",
+    "status": "Optional",
+    "note": "Personal, Research and Development keep separate tab lists and in-memory workflows in extension options. Browser logins remain shared."
+  },
+  {
+    "id": 482,
+    "name": "Page-to-Spreadsheet",
+    "status": "Included",
+    "note": "Export table 1 downloads a visible HTML table as an XLSX with plain text cells. Use the extension on other sites."
+  },
+  {
+    "id": 483,
+    "name": "Interactive Browser Teaching",
+    "status": "Included",
+    "note": "Teach Publish, click a safe control and choose Remember. The name is held in this controller session."
+  },
+  {
+    "id": 484,
+    "name": "Website Accessibility Assistant",
+    "status": "Included",
+    "note": "Landmarks and Next heading move focus among visible page regions and headings."
+  },
+  {
+    "id": 485,
+    "name": "Floating Mini Browser",
+    "status": "Optional",
+    "note": "Venom OS → Mini browser shows a movable, resizable view of a chosen tab using browser display capture. Viewing only."
+  },
+  {
+    "id": 486,
+    "name": "Task Difficulty Classification",
+    "status": "Included",
+    "note": "Review draft estimates quick, standard or complex work. Auto can route by tier if models are configured."
+  },
+  {
+    "id": 487,
+    "name": "Context Relevance Inspector",
+    "status": "Optional",
+    "note": "Mission → Context shows redacted matching notes, retrieval scores and glossary terms for supported model conversations."
+  },
+  {
+    "id": 488,
+    "name": "Answer Freshness Detection",
+    "status": "Included",
+    "note": "Context flags time-sensitive language and older reference dates or attachments. No live fact checking."
+  },
+  {
+    "id": 489,
+    "name": "Model Compatibility Checker",
+    "status": "Optional",
+    "note": "Intelligence reads a configured provider catalog on request or uses model capability overrides. Missing capabilities stay unknown."
+  },
+  {
+    "id": 490,
+    "name": "Adaptive Response Length",
+    "status": "Optional",
+    "note": "Send a length preference with supported model conversations based on task complexity and explicit wording."
+  },
+  {
+    "id": 491,
+    "name": "Personal Vocabulary Learning",
+    "status": "Included",
+    "note": "Intelligence suggests recurring acronyms and names. Approve definitions for use in project prompts."
+  },
+  {
+    "id": 492,
+    "name": "Missing Information Detection",
+    "status": "Included",
+    "note": "Review draft flags absent attachments, recipients, dates, target languages or debugging details using rules."
+  },
+  {
+    "id": 493,
+    "name": "Automatic Prompt Testing",
+    "status": "Optional",
+    "note": "/prompttest compares 2–5 variants with required and excluded phrases using a configured model. Writes JSON scores."
+  },
+  {
+    "id": 494,
+    "name": "Conversation Branch Merging",
+    "status": "Included",
+    "note": "/merge combines 2–6 completed missions and ancestors in a deduplicated Markdown result. Follow up on the new mission."
+  },
+  {
+    "id": 495,
+    "name": "Knowledge Update Suggestions",
+    "status": "Included",
+    "note": "Review conflicting and aging memory entries in Intelligence and open Memory to edit them."
+  },
+  {
+    "id": 496,
+    "name": "Figma-to-Code Workflow",
+    "status": "Included",
+    "note": "/figma converts attached Figma JSON into HTML, CSS and layer notes. Images and vector artwork need original assets."
+  },
+  {
+    "id": 497,
+    "name": "Live Mobile Preview",
+    "status": "Included",
+    "note": "Preview local HTML and inline CSS at phone and tablet sizes. Tracks saved revisions until edited. Scripts and external requests disabled."
+  },
+  {
+    "id": 498,
+    "name": "Automatic API Documentation",
+    "status": "Included",
+    "note": "/apidocs generates OpenAPI and Markdown drafts from literal Python route decorators and common Express routes."
+  },
+  {
+    "id": 499,
+    "name": "Database Query Optimizer",
+    "status": "Included",
+    "note": "/sqlplan uses SQLite EXPLAIN QUERY PLAN on attached schema in memory to suggest indexes and highlight scans. No live database changes."
+  },
+  {
+    "id": 500,
+    "name": "Code Complexity Heatmap",
+    "status": "Included",
+    "note": "Release shows Python function branch estimates and JavaScript or TypeScript file estimates."
+  },
+  {
+    "id": 501,
+    "name": "Unused Code Detector",
+    "status": "Included",
+    "note": "/unused flags Python imports, functions and unreferenced assets for manual review. Dynamic use can be missed."
+  },
+  {
+    "id": 502,
+    "name": "Automatic Design System",
+    "status": "Included",
+    "note": "/designkit generates CSS variables and an HTML component sample from project colors and font sizes."
+  },
+  {
+    "id": 503,
+    "name": "Build Size Analyzer",
+    "status": "Included",
+    "note": "/sizes and Release show file sizes and large compressed entries in ZIP, APK, JAR, AAB and wheel files."
+  },
+  {
+    "id": 504,
+    "name": "Version Compatibility Matrix",
+    "status": "Optional",
+    "note": "/compat compares Python 3.10–3.15 with project constraints and locally installed package metadata using packaging."
+  },
+  {
+    "id": 505,
+    "name": "Release Readiness Dashboard",
+    "status": "Included",
+    "note": "Release summarizes source findings, recent QA mission outcomes, dependency rules, tasks and pending work. Refresh to recheck."
+  },
+  {
+    "id": 506,
+    "name": "QR Device Pairing",
+    "status": "Optional",
+    "note": "Enable the companion port and install qrcode. Generate a two-minute one-use invitation with selected permissions in Devices."
+  },
+  {
+    "id": 507,
+    "name": "Telegram Mission Cards",
+    "status": "Optional",
+    "note": "Configured owner receives private job status cards and can request /mission ID with applicable actions."
+  },
+  {
+    "id": 508,
+    "name": "Telegram File Delivery",
+    "status": "Optional",
+    "note": "The configured private owner can request a generated output from its mission card."
+  },
+  {
+    "id": 509,
+    "name": "Android Floating Assistant",
+    "status": "Optional",
+    "note": "Opt in to Android overlay permission for a draggable shortcut to the companion."
+  },
+  {
+    "id": 510,
+    "name": "Voice Message Replies",
+    "status": "Optional",
+    "note": "Telegram Voice reply uses local FFmpeg with flite and Opus. Android read-aloud uses device speech synthesis."
+  },
+  {
+    "id": 511,
+    "name": "Notification Action Buttons",
+    "status": "Optional",
+    "note": "Android mission notifications support review and permitted pause or resume actions when synchronized."
+  },
+  {
+    "id": 512,
+    "name": "Android Lock-Screen Controls",
+    "status": "Optional",
+    "note": "Opt in to a limited pause action on the lock screen. Android OS notification policy applies. Resume requires unlock."
+  },
+  {
+    "id": 513,
+    "name": "Tablet Desktop Mode",
+    "status": "Optional",
+    "note": "The native companion uses two panes on screens at least 720 dp wide. Venom OS windows support tablet touch."
+  },
+  {
+    "id": 514,
+    "name": "Telegram Daily Reports",
+    "status": "Optional",
+    "note": "Configure TELEGRAM_DAILY_UTC for a private once-daily activity summary while the listener is running. /daily requests one immediately."
+  },
+  {
+    "id": 515,
+    "name": "Device Presence Detection",
+    "status": "Included",
+    "note": "Devices shows last sync and online, away, never synced or expired states for paired clients."
+  },
+  {
+    "id": 516,
+    "name": "Animated Venom Liquid Core",
+    "status": "Included",
+    "note": "Procedural animated contours respond to voice level and mission activity. Switch the home screen to particles in Themes."
+  },
+  {
+    "id": 517,
+    "name": "Interactive Wallpaper Engine",
+    "status": "Included",
+    "note": "The Venom OS background follows pointer movement, task activity and completion ratio. Honors reduced motion."
+  },
+  {
+    "id": 518,
+    "name": "3D Agent Command Center",
+    "status": "Included",
+    "note": "Agents shows roles projected from a rotating 3D sphere. Select a role to inspect work or draft a new mission."
+  },
+  {
+    "id": 519,
+    "name": "Live Resource Rings",
+    "status": "Optional",
+    "note": "Project tokens use a rolling 24-hour display target. CPU and RAM use psutil, GPU uses a compatible nvidia-smi sensor. Missing values show a dash."
+  },
+  {
+    "id": 520,
+    "name": "Dynamic Island Assistant",
+    "status": "Included",
+    "note": "Click the status pill to expand current and recent missions, refreshed from the host."
+  },
+  {
+    "id": 521,
+    "name": "AI Face Expressions",
+    "status": "Included",
+    "note": "The core reacts to voice, active work, review, success and failure. Disable the face in Themes."
+  },
+  {
+    "id": 522,
+    "name": "Custom Startup Animation Editor",
+    "status": "Included",
+    "note": "Themes lets you preview and save startup text, movement, duration and default view in this browser."
+  },
+  {
+    "id": 523,
+    "name": "Cinematic Mission Replay",
+    "status": "Included",
+    "note": "Play, pause, seek and change speed through recorded mission events without repeating actions."
+  },
+  {
+    "id": 524,
+    "name": "Theme Marketplace",
+    "status": "Included",
+    "note": "A local palette gallery and editor with validated theme JSON import and export. No hosted store."
+  },
+  {
+    "id": 525,
+    "name": "Venom OS Interface",
+    "status": "Included",
+    "note": "Open the dock, widgets and multiple movable, resizable windows. Narrow screens use one visible app at a time."
+  }
+]

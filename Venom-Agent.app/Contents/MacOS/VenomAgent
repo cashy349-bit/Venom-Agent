@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -P "$(dirname "$0")/../../.." && pwd)
+if [ ! -f "$root/run.py" ] || [ ! -x "$root/Start-Mac.command" ]; then
+    /usr/bin/osascript -e 'display alert "Venom Agent" message "Keep the app beside the extracted files. In Terminal, open the extracted folder and run python3 run.py."'
+    exit 1
+fi
+exec /usr/bin/open -a Terminal "$root/Start-Mac.command"

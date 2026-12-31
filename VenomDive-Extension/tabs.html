@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>VenomDive · Sessions</title><style>body{max-width:850px;margin:8vh auto;padding:0 22px;font:15px system-ui;color:#e2f6f6;background:#0a1015}h1{font-size:34px;letter-spacing:-1.4px}b{color:#75f0c0}button,input,article{color:inherit;background:#17232c;padding:13px;border:1px solid #31434f;border-radius:12px;font:inherit;margin:4px 0}button{cursor:pointer}button:hover{border-color:#75f0c0}article{margin-top:15px;display:flex;align-items:center;gap:12px}article span{flex:1;overflow-wrap:anywhere}small,p{display:block;color:#9cadbf}button:first-of-type{background:#78f7c1;color:#0c221f}</style>
+<h1>Venom<b>Dive</b> · Sessions</h1><p>Organize the current window by hostname or save the open HTTP and HTTPS tabs on this device. Saved addresses can include query parameters.</p>
+<label>Workspace <select id="profile"><option>Personal</option><option>Development</option><option>Research</option></select></label><p>Each workspace has separate bookmarks and command sequences for this session. Browser logins are shared.</p><button id="group">Group by domain</button> <input id="name" placeholder="Session title"> <button id="save">Bookmark session</button>
+<p id="notice" role="status"></p><div id="sessions"></div><section><h2>Cross-tab workflow</h2>
+<p>Open VenomDive on each target tab first. Add up to eight commands, one per step. Actions require confirmation in the target tab. Stay in this window.</p>
+<button id="load">List tabs</button> <select id="sites" aria-label="Target tab"></select>
+<input id="command" placeholder="Show Search" maxlength="1800"><button id="append">Add step</button>
+<ol id="flow"></ol><button id="runFlow">Start workflow</button> <button id="resetFlow">Clear</button>
+<p id="progress" role="status"></p></section>
+<style>select{color:#cafae8;background:#17232c;border-radius:10px;padding:13px;border:1px solid #31434f;max-width:240px}section{border-top:1px solid #304448;margin-top:36px;padding-top:20px}button:hover{border-color:#75f0c0}li{padding:5px}p{line-height:1.55}button,input,select{margin:4px}</style><script src="tabs.js"></script></html>

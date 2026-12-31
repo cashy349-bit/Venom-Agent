@@ -1,0 +1,399 @@
+VENOM AGENT 1.3  /  REGULAR MODE
+=========================================
+
+For the app launchers and same-device Android pairing, read OPEN-FIRST.txt.
+For the guided practice session read START-HERE.txt first.
+The steps below open your saved workspace.
+
+This is an independent project. Unpack the entire ZIP first. Opening index.html
+directly will not start the backend. Keep the service terminal open.
+
+For a previous installation, stop the old instance first. The default workspace
+directory is shared across versions. Keep your previous source and backup.
+Copy your private .env to the new folder if you use custom providers or paths.
+
+1. START ON YOUR DEVICE
+-----------------------
+
+Windows, Python 3.10 or newer
+  Open the unzipped Venom-Agent-Full folder.
+  Double-click Start-Windows.bat, or open a terminal in that folder and run
+      py -3 run.py
+  If the Python launcher is missing, use
+      python run.py
+
+macOS
+  Open Terminal in the Venom-Agent-Full folder.
+      bash Start-Mac.command
+  Or run
+      python3 run.py
+
+Linux
+  From the extracted folder run
+      bash Start-Linux.sh
+
+Android with Termux
+  Save Venom-Agent-Full.zip in the main Download folder. In Termux run
+      pkg update
+      pkg install python unzip
+      termux-setup-storage
+  Grant the storage request once. Use a new directory to keep old builds separate.
+      unzip -q ~/storage/downloads/Venom-Agent-Full.zip -d ~
+      cd ~/Venom-Agent-Full
+      bash Start-Termux.sh
+  Copy the entire private URL from the terminal into Chrome on the same device.
+  To run again
+      cd ~/Venom-Agent-Full
+      bash Start-Termux.sh
+
+If the browser does not open automatically, use the complete printed URL with
+the # and the random key. The default port is 8790. Keep this link private.
+It is a login credential. It changes on every restart. Ctrl+C stops the server.
+If the port is already used, close the other instance or run
+      python run.py --port 0 --no-browser
+Do not expose the port to a network or public tunnel. A workspace supports one
+running service at a time. An Android device may suspend Termux in the background.
+The Windows launcher uses Python. Android includes a native companion.
+
+NEW IN 1.3  /  FEATURES 476 THROUGH 525
+---------------------------------------
+After opening the private URL, choose Venom OS from the sidebar. The dock opens
+Intelligence, Release, Preview, Mini browser, Devices, Agents, Replay and Themes.
+On phones open the sidebar with the menu button. Use Themes > Open Venom OS on
+startup and Save startup to start there next time on the same browser and port.
+
+Try /calc 12*7 in Mission control. Open Context and Replay on the finished run.
+For a second local example, run /designkit and select its HTML in Preview.
+View docs/Version13.md for instructions and FEATURES.md for the full inventory.
+
+For optional QR pairing, install qrcode into your server environment first.
+      python -m pip install "qrcode>=8,<9"
+Run the server with COMPANION_PORT=8791 as shown below. Choose Venom OS >
+Devices, select monitor and submit, choose additional permissions if needed
+and generate a QR. Open Pair device > Scan pairing QR in the app. Select a
+screenshot on the same phone, or scan a desktop QR with a reachable HTTPS
+companion address. One use within two minutes. Manual keys still work.
+Sync queued items before removing an old preview. The 1.3 Android preview
+uses a new signing key and needs a fresh install and pairing.
+
+STUDIO AND ANDROID
+----------------------------------
+
+Open Studio > Master. Keep Local tools selected, preview the default workflow
+with Dry run, then start the mission. Approve the final file step in Activity.
+Open Files > Reports/review.txt. The first result should be 294, followed by
+three calculations. No model, network connection or account is needed.
+
+Use Alt K to open the Studio wheel and Alt T for registered agent commands.
+Try /verify 6 * 7 = 42, then Studio > Quality for the evidence report.
+To run a second, disposable workspace use
+      python run.py --temporary --port 0
+
+One-time optional environment setup on a desktop with Python 3.11 or newer
+      python setup_local.py --studio
+This creates .venv and installs Pillow, cryptography, qrcode, packaging and psutil. Start with the supplied
+desktop launcher or .venv/bin/python run.py on macOS/Linux. On Windows use
+.venv\Scripts\python.exe run.py. setup_local.py on its own only creates and
+checks an isolated core environment. Combine it with --desktop, --browser,
+--speech or --extras for the capabilities you need. See docs/Studio.md.
+
+ANDROID APP ON THE SAME PHONE OR TABLET
+
+1. Extract the ZIP using the Termux steps above. From ~/Venom-Agent-Full
+   stop any old service with Ctrl+C. Start the server with its companion port
+      COMPANION_PORT=8791 bash Start-Termux.sh
+2. Open the complete private link printed by Termux in your phone browser.
+   Under Studio > Devices select monitor, submit and notify. Select clipboard,
+   handOff or scan as needed. Create a device key and copy the one-time value.
+3. Install Android/Venom-Companion-1.3.apk from this ZIP on Android 8 or newer.
+   In Pair device leave http://127.0.0.1:8791 as the address. Paste the device
+   key into Device key and tap Save and connect. The Python server must stay
+   running. The key pairs the companion and is separate from any model key.
+4. Run /calc 12*7 and tap the completed mission to see 84. To enable document
+   scans, install Pillow on the server. On a different device use the private
+   HTTPS origin of the companion service. Never forward the owner port 8790.
+5. Add the home widget or Quick Settings tile through Android's system editors.
+   The app syncs in the foreground. Queued tasks resume when you reopen it.
+   This APK is a separately signed preview. See Android/README.md for updates.
+
+The web app at http://127.0.0.1:8791 also accepts a device key. Keep the
+dashboard on port 8790 private. Configure Telegram separately per docs/Studio.md.
+For an existing workspace, take a backup from the old folder before upgrading
+      python run.py --backup
+Then stop the old service. The new release migrates its local database on start.
+
+VENOMDIVE
+----------
+
+Open the menu > VenomDive > Open controller or use Alt V on the dashboard.
+Type this in the floating bar
+      Type Launch plan into Title then Click Save note
+Review both steps. See the result in Files. Try Show Files, Run /brief or Targets.
+Esc cancels a pending action. Press Esc twice to close the controller.
+The in-app controller is available without installing an extension. For another
+ordinary tab in desktop Chromium, load VenomDive-Extension as an unpacked
+extension and use its toolbar button or Alt Shift V. See docs/VenomDive.md
+for voice, optional model guidance, screen preview and the complete controls.
+
+2. TRY A MISSION BEFORE CONNECTING AI
+-------------------------------------
+
+Select Analyze data to run the sample. It creates example.csv and analysis.md
+under Files. Open the mission to see its results and timeline.
+Then try the following as separate missions
+      /help
+      /calc (900 - 125) * 3
+      /remember I prefer Python examples
+      /recall Python
+      /track Research requirements; Build a prototype; Test and release
+      /next
+      /brief
+      /remind 15m Review the test output
+
+Use + to upload examples/expenses.csv, then send
+      /expenses
+The sample total is 1,094. Select Follow up and ask which category cost the
+most. The answer should be Software at 499.00. See Verified in the timeline.
+Attach examples/briefing.md to try /timeline,
+/summarize or /evidence budget. Upload the three .sql examples in order and
+run /migrate to check the example migration.
+
+Use Agent mode for slash commands. Model-assisted tools such as /develop also
+need a compatible model. Master, Verified and Fusion use their own input formats.
+Use Shift+Enter for newlines outside Workflow and Independent. Example
+      /write notes/goal.md
+      Test the first local build.
+Use Files to edit or restore revisions. Removed files remain recoverable.
+A schedule or previous run refers to the exact file revisions selected at creation.
+Updates to a newer file are not picked up automatically. Recreate a schedule
+with the new attachment if you need to change that input.
+
+3. ENABLE LANGUAGE MODEL FEATURES
+---------------------------------
+
+No key or model weights are included. Local tools is a command interpreter.
+For open-ended Agent or Chat requests, choose one of these setups.
+
+A. Installed Ollama
+   Start Ollama on the same computer. If you already have a suitable model, go
+   to Settings > Models > Discover installed models. Select one in the composer.
+   Discovery is session-only. To remember models across restarts, create a file
+   named .env next to run.py, for example
+      OLLAMA_MODELS=qwen2.5:3b
+   Use the exact model ID installed on your host. For a new installation,
+   an example command in a second terminal is
+      ollama pull qwen2.5:3b
+   Or, with Ollama already running, submit /pull qwen2.5:3b and approve it.
+   Downloads may consume several GB. Only use a model that fits the hardware.
+   For local-only operation, use a local model and avoid external commands.
+   The user controls model licenses, server availability and network access.
+
+B. OpenRouter
+   Copy .env.example to .env in the project folder. On macOS, Linux and Termux
+      cp .env.example .env
+   On Windows Command Prompt
+      copy .env.example .env
+   Edit these two settings in the new file
+      OPENROUTER_API_KEY=your-key
+      OPENROUTER_MODELS=provider/model-id
+   Replace both values. Never paste keys into a mission or share .env.
+   Restart run.py. Look at the model picker. Hosted requests can incur charges.
+
+C. Another chat-completions compatible endpoint
+      MODEL_URL=https://your-server.example/v1
+      MODEL_IDS=model-a,model-b
+      MODEL_KEY=your-key
+   The app adds /chat/completions and uses non-streaming JSON. Only loopback
+   allows HTTP. The provider must accept system messages and max_tokens.
+   Use a dedicated vision-capable model for images.
+
+Use a text editor for .env. Each setting uses one line. Do not add inline comments.
+Keep unused provider settings blank. The first configured model is selected on
+first use. Settings > Models shows available IDs. A listed ID means configured,
+not necessarily reachable. Test with Chat mode and a short question.
+
+Explicit model selection stays on that endpoint. Auto may fall back to other
+configured providers for connection or compatibility failures. A structured
+provider refusal ends that model request. Ordinary prose replies are displayed
+as received. Each model determines which requests it accepts. No model weights,
+training changes or provider overrides are included. ROUTES_JSON optionally specifies the preferred endpoint
+per agent. Compare requires Auto and multiple configured models. Changes to
+.env take effect after restarting. Sessions and memory persist independently.
+
+4. MODEL MISSIONS AND REVIEW
+----------------------------
+
+Agent can request tools with a structured response. Tool ability varies by model.
+Try this with a capable model
+    Use calc to compute 1785 * 32. Save the result as reports/total.md and
+    include a short explanation.
+Inspect the proposed file path and body. Approve once or cancel. Inspect the
+actual Files list and event receipts to confirm the operation. Model text alone
+cannot verify a successful action.
+
+Other modes
+  Chat           Conversation without model-initiated tools.
+  Plan           Milestones and acceptance criteria. Local mode uses a template.
+  Workflow       Linear sequence of commands that stops on an error.
+  Independent    Continue unrelated commands after an individual step fails.
+  Vision         Attach a JPEG, PNG or WebP. Use a multimodal model.
+  Blueprint      Draft requirements, milestones, risks and tests. Review tasks
+                 opens an editable /track instruction. Send it to create tasks.
+  Agent designer Draft a role and example tests. Review and save before use.
+  Evidence       Check model quotations against exact text in attached sources.
+  Decision       Compare model estimates using a transparent weighted score.
+  Curriculum     Draft prerequisites, exercises and completion criteria.
+  Council        Three role responses plus a synthesis. Four calls on success.
+  Debate         Two proposals, mutual critiques and a synthesis. Five calls.
+  Compare        Up to four services answer the same input independently.
+
+Select the speaker on a result for playback. Select it again to stop.
+Microphone dictation may use the browser's online speech service. Voice memo
+records a local audio attachment. The plus menu also offers one-frame camera or
+screen capture where supported. Models receive an image only when explicitly
+attached to a Vision request. Voice, screen sharing and permissions vary by device.
+
+5. WORKFLOWS, SCHEDULES AND STOPPING
+------------------------------------
+
+In Automations > Workflow builder, reorder commands with the arrows or drag.
+Use workflow mode for one slash command per line. Ctrl+Enter submits the text.
+      /brief
+      /report {{last}}
+
+To continue independent work, pick Independent from the Agent mode menu.
+Enter this example with one command per line and click Start mission
+      /calc 2 * 3
+      /calc 1 / 0
+      /report {{last}}
+      /calc 5 * 6
+Expect a partial result. The first and last calculations succeed. The second
+fails and the report is skipped. The missing result rule covers {{last}},
+/score and /validate. Other commands are assumed independent, so choose
+Workflow for operations that must stop on the first failure. Approval gates
+pause the sequence. Cancellation stops it. Review incomplete steps prepares
+a draft without re-running earlier successful actions. Check all dependencies
+before starting the draft. /recover lists recent incomplete runs. Preview tool
+names in Agent mode by entering /preflight followed by the first command,
+with subsequent commands on new lines. Preflight does not validate arguments.
+      /preflight /brief
+      /report {{last}}
+
+A workflow with a check
+      /calc 19 * 17
+      /validate 323
+      /report {{last}}
+
+Or ask the command interpreter to draft a workflow
+      /workflow prepare a project brief then save as HTML
+Review and edit it before running. Only recognized patterns are drafted.
+Use Schedule on a result or the composer's plus menu. Set minutes to 0 for a
+single execution or 1440 for a 24-hour interval. This is elapsed time, not a
+timezone-aware cron scheduler. Each recurring job waits for any unfinished run
+of the same schedule. Missed intervals are coalesced on restart. Notifications
+need an open dashboard and browser permission. Results persist in Activity.
+Uploaded documents can be processed locally. Keep a trusted backup of originals.
+
+Review reads from other project files, external calls and model-requested changes.
+Direct local commands such as /write execute as entered. A scheduled direct web
+read can run without another click. Telegram, Discord, browser tests, container
+tests, MCP, app launches and some connectors wait for approval every time.
+
+Pause stops the next step. Resume after the current operation exits. Header stop
+cancels all pending missions and disables all schedules in all projects. Already
+running provider requests, downloads or writes may still finish. File restore
+creates a new revision. External side effects cannot be undone. After a crash,
+check the last action before retrying. In-flight actions are not silently replayed.
+
+6. OPTIONAL SETUP
+-----------------
+
+Use a virtual environment if adding libraries. On macOS or Linux
+      python3 -m venv .venv
+      source .venv/bin/activate
+      python -m pip install -r requirements-extras.txt
+
+On Windows Command Prompt
+      py -3 -m venv .venv
+      .venv\Scripts\activate.bat
+      python -m pip install -r requirements-extras.txt
+
+Install only required dependencies on mobile. Several native packages, Docker,
+Playwright and OS credential stores may be unavailable in Termux.
+Optional tools have separate prerequisites
+  /image, /visualdiff     Pillow
+  /ocr                    Pillow plus Tesseract executable on PATH
+  /tables                 pdfplumber
+  /slides                 python-pptx
+  /media                  FFmpeg on PATH. clip exports up to 12 seconds muted.
+  /telemetry              psutil
+  /transcribe             pip install faster-whisper separately. Set WHISPER_PATH
+                          to a compatible local model directory. No auto-download.
+  /browser                Playwright and a system supporting Chromium sandboxing
+                          python -m playwright install chromium
+                          Attach examples/counter.html and send this single line
+      /browser [["click","#add"],["assert","Total 1"],["screenshot"]]
+                          The browser job uses offline self-contained HTML only.
+                          Files > Preview HTML disables JavaScript deliberately.
+  /test                   Install Docker and prepare the trusted image
+      docker pull python:3.12-slim
+                          Set ENABLE_DOCKER=1 and restart. Attach test_arithmetic.py.
+                          Only run trusted samples. Isolation is not absolute.
+  /open                   Configure APPS_JSON with trusted executable paths only.
+  /connect                See docs/connections.md for credentials and limits.
+  /fetch, /research       Set WEB_HOSTS to exact public hostnames, comma-separated.
+                          Use HTTPS and the final URL. No redirects or logins.
+  /watch                  First run saves the baseline. Schedule to compare later.
+
+7. DATA, PRIVACY AND BACKUP
+---------------------------
+
+Default data folder is ~/.venom-agent on macOS/Linux/Termux, or
+%USERPROFILE%\.venom-agent on Windows. Set VENOM_HOME for another directory.
+The local database includes readable files, versions, prompts, answers, events,
+schedules and memories. It is not encrypted. Use OS disk encryption and keep
+access to this folder private. Project boundaries are not user accounts. Do not
+use the server on a shared network. Use trusted files and approved endpoints.
+
+Hosted models receive submitted text, selected file content, recent follow-up
+context, tool results and relevant memories. Set USE_MEMORY=0 to omit automatic
+memory selection. Redaction is best-effort. Do not include credentials or secrets.
+The model history uses up to five ancestor missions with bounded excerpts.
+Document extraction is bounded to 240,000 characters and PDF reads to 60 pages.
+Local note expiration does not erase past mentions in jobs, exports or backups.
+
+Optional supported OS keyring, with keyring installed
+      python vault.py set OPENROUTER_API_KEY
+   Set VAULT_KEYS=OPENROUTER_API_KEY in .env. Leave the actual key line blank.
+   Use note.NAME for isolated private notes that the agent cannot read
+      python vault.py set note.personal
+      python vault.py read-note note.personal
+   The system keyring is distinct from the regular Memory page. The CLI rejects
+   unsupported keyring backends. It does not print stored provider credentials.
+
+Keep a manual backup
+      python run.py --backup
+The output path is printed. BACKUP_DAYS=7 enables one daily snapshot while the
+service runs and retains up to seven daily snapshots. Automatic backups are
+off by default. Backups contain all projects and should be treated as private.
+To restore, stop Venom Agent, move the existing workspace.sqlite plus any -wal
+and -shm companions to a safe folder, copy a known good backup to workspace.sqlite,
+and start again. Never mix old sidecar files with a restored database.
+
+8. VERIFY
+---------
+
+Run these commands from the extracted directory. Substitute python3 if needed.
+      python -m unittest discover -s tests -v
+      python tests/browser_smoke.py
+      python tests/dive_smoke.py
+      python tests/extension_smoke.py
+      python tests/studio_smoke.py
+      python tests/companion_smoke.py
+
+The five browser commands need Playwright and Chromium. Studio also needs Pillow. Optionally set
+QA_CHROMIUM to the executable path. The screen test uses a generated stream,
+and the extension test simulates the toolbar and scripting API. The model tests use a temporary
+local test endpoint. They do not validate a hosted model, a real provider key,
+or the quality of model output. See FEATURES.md for the precise coverage of
+every requested feature. The dashboard has a copy under Toolbox > Feature map.

@@ -1,0 +1,525 @@
+1|O|Autonomous reasoning|Agent mode chooses one registered tool per model round and can continue from its receipts.
+2|P|Self-correction|One corrected tool request is allowed. Repeated identical calls stop. There is no general repair engine.
+3|I|Long-term memory|Project notes and mission history persist in SQLite.
+4|P|Context awareness|Follow-ups use earlier turns, attachments and relevant project notes. No ambient device monitoring.
+5|P|Adaptive learning|Store preferences and rate outcomes. Ratings are available to /review but do not retrain models.
+6|O|Multi-model routing|Auto respects per-agent ROUTES_JSON preferences and ordered fallbacks.
+7|I|Task prioritization|Task board ranks priority, /next also considers deadlines. Run next raises a queued job.
+8|I|Goal persistence|Open Activity after restart to resume paused runs. Interrupted tools require inspection.
+9|P|Fact verification|Evidence checks quotations against attached documents. It cannot validate every claim.
+10|N|Calibrated confidence estimates|No statistical confidence model.
+11|P|Screen understanding|Use screen preview, mark a still or send one frame to a configured Vision model. No continuous model feed.
+12|P|Mouse and keyboard control|VenomDive highlights controls and supports approved clicks and text edits inside a tab. No OS-wide pointer control.
+13|P|Application launching and management|/open starts approved local executables. No process management.
+14|I|File organization|Use project folders, /organize, version history, restore and export.
+15|P|Terminal execution|Only fixed commands for optional tools and isolated tests. No unrestricted shell.
+16|I|Clipboard integration|Copy results and paste images or text in the composer.
+17|O|Screenshot analysis|Vision with a capable model, /ocr with Tesseract, or /visualdiff with Pillow.
+18|P|Multi-monitor support|Screen picker can select an available display. One capture at a time.
+19|N|Software installation|No general system package manager.
+20|I|Background execution|Local worker threads process queued runs while the service stays open.
+21|P|Autonomous browsing|Model can request approved static page reads. No authenticated browsing.
+22|P|Deep internet research|/research extracts up to five approved URLs. No open-web search crawler.
+23|P|Form filling|Use reviewed text replacements on ordinary pages in the optional extension. Sensitive fields and unsupported controls are skipped.
+24|O|Web extraction|/fetch extracts visible text and links for allowed static HTTPS pages.
+25|I|Price comparison|/compareprices orders uploaded CSV offers in a single currency. /prices optionally extracts prices.
+26|O|Website change monitoring|Schedule /watch for an allowed URL. Text differences appear in Activity.
+27|O|Document analysis|Install document extras to process text PDFs, DOCX, XLSX and PPTX with document tools.
+28|P|Email management|/connect gmail lists labels and /connect outlook lists recent subjects. No inbox modifications.
+29|N|Shopping assistance and checkout|No checkout flow or payment handling.
+30|O|Live information retrieval|/fetch, /papers and /datasets return current service responses when online.
+31|P|Full-stack application generation|A model can draft source files with /write. Build and deployment are separate.
+32|P|Automatic debugging|Use the Ares role and provide logs. No unattended host repair.
+33|O|GitHub integration|/github owner/repo or owner/repo/number reads issue details.
+34|P|Codebase understanding|/map lists symbols and imports. Attach selected code to Forge for deeper review.
+35|O|Automated testing|/test runs unittest in offline Docker. /browser runs explicit HTML assertions.
+36|P|Code optimization|Forge can propose revisions. No automatic performance validation.
+37|P|Defensive code checks|/audit checks local Python syntax, JSON, merge markers and possible credentials. No full scanner.
+38|N|Pull request creation|No remote repository writes.
+39|I|HTML preview|Preview HTML and inline CSS in Files with scripts and network resources disabled.
+40|N|Deployment management|No deployment credentials or production release service.
+41|P|Voice conversation|Browser dictation and result playback are turn based.
+42|N|Custom wake word|No background listening.
+43|O|Interruptible speech|Press the speaker control again to stop supported browser playback.
+44|O|Multilingual interaction|Set a speech locale and choose a multilingual model.
+45|I|Custom personalities|Agents can be created, cloned and versioned. Applying a role to text generation needs a model.
+46|P|Animated 3D avatar|A procedurally projected particle core responds to pointer movement and microphone state. No character rig.
+47|O|Camera understanding|Capture a frame and submit it in Vision mode.
+48|P|Voice-controlled operations|Use voice to issue tab commands and confirm edits or clicks. Speech support varies by browser.
+49|P|Tone awareness|The Echo role can adapt its wording using a model. No audio emotion analysis.
+50|O|Offline speech recognition|/transcribe accepts audio with an installed local faster-whisper model.
+51|O|Multi-agent system|Council runs three roles concurrently before a synthesis pass.
+52|I|Agent creator|Create a custom role by entering instructions under Agents.
+53|N|Dynamic tool creation|The tool registry is developer-controlled. Generated scripts are not loaded as tools.
+54|P|Workflow recovery|Independent mode retains results and prepares an incomplete-step draft. Review dependencies before rerunning.
+55|I|Scheduled automation|Schedule a mission or workflow with a start time and repeat interval.
+56|O|Sandbox execution|/test uses a disposable restricted Python test container when Docker is enabled.
+57|P|Knowledge graph|Memory links notes by common words. No entity-resolution system.
+58|N|Cross-device synchronization|Project data remains on the host.
+59|P|Action rollback|Restore file and role revisions. External effects cannot be undone automatically.
+60|P|Proactive assistance|/frequent suggests repetitive work. Schedule a brief to get updates.
+61|P|Swarm intelligence|Council runs parallel reviewers. Agents cannot recursively delegate work.
+62|N|Digital twin|No imitation model trained on user behavior.
+63|N|Infinite workspace|No general zoomable work canvas.
+64|P|Mission mode|Durable missions and sequential workflows support checkpoints with finite model call limits.
+65|I|Live activity view|Activity polls worker state and shows timestamped actions and results.
+66|N|Skill marketplace|No public marketplace or installation service.
+67|P|Time machine|File and agent version restore plus manual database backup. No universal time travel.
+68|O|Local AI mode|Use an installed Ollama model or compatible loopback endpoint.
+69|P|Predictive automation|/frequent detects repeated tasks for scheduling. Repetition is identified by exact prompt.
+70|P|Human takeover|Pause, cancel and edit missions between actions. No live remote desktop handoff.
+71|P|Cost intelligence|Usage tracks reported tokens and estimated prices with PRICES_JSON. No automatic spending optimization.
+72|P|Agent communication|Council sends proposals to the coordinating model. No peer messaging protocol.
+73|N|Persistent virtual computer|A local job service does not provision cloud desktops.
+74|I|Visual workflow builder|Drag or use arrows to order commands in Automations. Supports linear flows.
+75|P|Improvement pipeline|/review, /benchmark and feedback expose performance. Human review chooses changes.
+76|N|Tree-based planning|No search tree over candidate actions.
+77|O|AI debate|Debate mode cross-critiques two independent proposals and synthesizes a response in five model calls.
+78|N|Outcome simulation|No environment simulator.
+79|P|Dynamic replanning|Agent mode can choose subsequent tools from prior results within budget.
+80|I|Experience library|Pin successful missions, inspect them and use Edit or Run again.
+81|I|Mistake memory|Failed runs are persisted. /review groups recurrent error messages.
+82|P|Automatic task decomposition|/plan uses simple rules. Plan mode can request model-generated milestones.
+83|O|Model fallback|Auto can change endpoints after transport or malformed-service errors.
+84|P|Context compression|Character caps and bounded history trim context. /summarize is a separate extractive tool.
+85|N|Uncertainty detection|No trained uncertainty detector.
+86|I|Episodic memory|Search previous missions and follow prior turns by parent link.
+87|P|Semantic memory|Notes use literal term relevance and priorities rather than embeddings.
+88|I|Procedural memory|Save a workflow on a schedule or pin it in Activity for reuse.
+89|I|Automatic memory prioritization|Relevant terms and user-set ranks order the notes selected for context.
+90|I|Memory expiration|Set lifetime in days. The scheduler purges expired notes.
+91|O|Encrypted knowledge vault|Use vault.py for named private notes on a supported system keyring. Regular project memory is unencrypted.
+92|I|Conversation search|Search mission prompts across the 500 most recent or pinned records.
+93|I|Project-specific memories|Queries and saved notes are scoped to the selected project.
+94|P|Visual memory|Camera and screenshot captures persist as files. No automatic visual retrieval.
+95|I|Memory dashboard|Create, edit, prioritize and remove notes in Memory.
+96|N|Watch and learn|No learning from recorded user demonstrations.
+97|N|Action recorder|No desktop action recording.
+98|N|Virtual desktops|No independent workstation images.
+99|P|Parallel browser sessions|Independent /browser test jobs can use separate local Chromium processes.
+100|N|Application awareness|No active-window tracking.
+101|P|Resource management|Worker limits and Docker quotas are fixed. No adaptive hardware optimization.
+102|P|Automatic troubleshooting|/audit identifies specific source errors. Ares can review supplied diagnostics.
+103|I|Crash recovery|Unexpectedly interrupted runs become paused. Interrupted side effects are not silently repeated.
+104|N|Remote device management|No remote enrollment or controls.
+105|P|Universal file conversion|/convert, /image and /media handle selected formats only.
+106|N|Text-to-image generation|No image generator bundled.
+107|N|Text-to-video generation|No video synthesis provider.
+108|O|Image editing|/image applies resize, sharpen, grayscale, thumbnail or contrast with Pillow.
+109|N|Original music generation|No music generation service.
+110|N|Sound effects generation|No sound effect generator.
+111|P|Automatic video editing|/media creates muted previews and contact sheets via FFmpeg.
+112|N|3D model generation|No 3D asset generation engine.
+113|P|Website design|A model can propose markup. Preview HTML in Files.
+114|P|Slides and infographics|/slides exports a text deck with python-pptx. No infographic engine.
+115|P|Game development|A model can draft code. No full interactive game editor.
+116|P|Repository mapping|/map lists attached files and Python or JS connections. No whole-repository resolver.
+117|P|Architecture generation|Plan mode can draft architecture with a model. No infrastructure generator.
+118|P|Live code execution|Restricted Docker tests and isolated browser checks. No general REPL.
+119|P|Dependency conflict resolution|/dependencies flags conflicting exact version pins. No transitive dependency solver.
+120|I|Documentation generation|/docs writes a Markdown reference from Python signatures and docstrings.
+121|P|Database design|A coding model can draft schema text. No live database access.
+122|P|API integration builder|Registered services and optional MCP client. No general builder UI.
+123|N|Automatic CI/CD setup|No automated CI deployment.
+124|P|Performance profiler|/profile ranks supplied timing data. No automatic instrumentation.
+125|N|Code migration|No verified framework migration system.
+126|I|Local-first processing|Local tools and storage work without accounts or network.
+127|O|Encrypted credential vault|vault.py integrates supported OS keyrings for selected service credentials. No in-app key display.
+128|N|Biometrics|No operating-system authentication integration.
+129|I|Per-tool permissions|DISABLE_TOOLS removes commands. Sensitive actions require one-time review.
+130|P|Prompt injection handling|/inspect and model context checks flag some common text patterns. No guarantee against adversarial data.
+131|N|Malicious file detection|No antivirus engine or malware sandbox.
+132|P|Network activity dashboard|Timeline records service actions and model calls. No device-wide network monitor.
+133|P|Audit logs|Mission actions are logged. Not all operator edits are audited.
+134|I|Emergency stop|The header stop control cancels queued work and disables schedules. In-flight calls may finish.
+135|P|Sensitive data redaction|/redact and text filters cover common patterns only. Always review data before sharing.
+136|I|Interactive neural sphere|Mission control renders a rotating point cloud with pointer interaction.
+137|P|Holographic HUD|Dark translucent panels and orbital graphics. No physical display integration.
+138|N|Live agent map|No live communication graph.
+139|P|Dynamic environment|Mic state and accent preferences alter visuals. No activity-specific theme engine.
+140|N|Floating desktop companion|No native overlay.
+141|I|Execution timeline|Mission detail displays timestamped operations and available receipts.
+142|O|Voice waveform|Voice memo uses the browser audio analyzer to draw a live waveform.
+143|P|Split-screen workspace|Result and timeline share a desktop view. No four-pane IDE.
+144|N|Gesture controls|No gesture detection model.
+145|P|Appearance settings|Four persistent accent palettes. Layout is responsive but fixed.
+146|P|Device ecosystem|Optional /connect home reads Home Assistant states. No multi-device controls.
+147|I|Agent cloning|Copy any role, choose a new name and save independent instructions.
+148|P|Continuous improvement|Benchmark history and ratings can be reviewed on a schedule. No automatic edits.
+149|I|Offline intelligence|Offline summaries, formulas, search, project tools and optional local inference.
+150|P|Mission control|Project dashboard for local work, agents and schedules. No remote device fleet.
+151|P|Goal negotiation|Decision mode compares alternatives. User resolves any competing objectives.
+152|O|Alternative strategies|Decision mode solicits alternative approaches and ranks the supplied ratings with an explicit formula.
+153|I|Task dependency mapping|The task board enforces prerequisites and /track creates sequential links.
+154|P|Predictive failure detection|Syntax, database and dependency checks can flag specific problems. No general predictive model.
+155|N|Adaptive execution speed|No automatic quality-latency controller.
+156|P|Decision history|Timeline records choices and tool results. It does not expose private model reasoning.
+157|O|Requirement extraction|Blueprint extracts requirements, risks, acceptance criteria and milestones for review from a request.
+158|P|Interruption handling|Cancel a pending tab action, stop the controller or pause a queued mission. In-flight calls may finish.
+159|P|Completion verification|/validate enforces required terms. /browser and /test verify explicit cases.
+160|N|Dynamic resource allocation|Worker counts and caps are configured at launch.
+161|P|Automatic model benchmarking|Compare runs parallel requests and /benchmark aggregates prior runs. No standard test corpus.
+162|O|Model downloads and management|Discover Ollama installations in Settings. /pull requests a local model download after approval.
+163|I|Model leaderboard|/benchmark orders models by result ratings and mean call latency.
+164|P|Token prediction|/estimate uses a four-character heuristic. It is not a tokenizer.
+165|P|Context window management|Bounded history and configured character limits. No provider-specific token counting.
+166|N|GPU optimization|Hardware allocation is left to the model server.
+167|P|Quantized models|Ollama can serve supported quantized models. Venom does not perform quantization.
+168|N|Fine-tuning|No training job pipeline.
+169|O|Response comparison|Compare mode runs up to four configured models on the same input and displays each answer.
+170|P|Hybrid inference|Configure local and hosted endpoints with Auto. No split-model inference.
+171|P|Browser streaming|Live browser preview on this device. Only individual frames can be saved or attached.
+172|N|Terminal streaming|Test output is collected at completion.
+173|P|Task queue management|Run next raises priority. Pause and cancel remove work from the active queue. No arbitrary sorting.
+174|N|Virtual desktop camera|No virtual desktop stream.
+175|I|Artifact panel|Mission outputs open in Files. Includes image, video, text and static HTML previews.
+176|I|Interactive code editor|Edit source text and save revisions in Files. Plain text, without language services.
+177|P|Execution graph|Task cards show prerequisites and workflow steps are ordered. No live graph layout.
+178|P|Checkpoint branching|Open previous versions and start new follow-ups from any mission. No forked OS snapshots.
+179|P|Session replay|Inspect the event timeline and rerun a mission. No deterministic playback.
+180|P|Manual intervention|Approve, pause or cancel between actions. In-flight calls are not preempted.
+181|O|Meeting transcription|/transcribe creates a time-coded transcript and extractive summary with local faster-whisper.
+182|P|Calendar conflicts|/calendar checks uploaded CSV events for overlaps. No automatic rescheduling.
+183|I|Daily briefings|Schedule /brief every 1440 minutes within a project.
+184|P|Notification filtering|The notification list selects approvals, errors and scheduled results. No learned preferences.
+185|P|Receipt and document organization|/organize copies by extension. /ocr can extract receipt text. No automatic receipt classification.
+186|P|Itinerary planning|A connected model can draft an itinerary. There is no reservations system.
+187|I|Expense tracking|Retain an expenses CSV in Files and run /expenses for category totals.
+188|P|Custom voice profiles|Choose a device voice and pronunciation rules. No voice cloning.
+189|P|Translation|Use a multilingual model with text or transcribed material. No streaming translation.
+190|N|Location-based reminders|Reminder triggers are time based only.
+191|P|Issue-to-code|Read a GitHub issue and use a Forge follow-up to propose changes. No automatic repository patches.
+192|P|Screenshot-to-frontend|Use Vision to request markup and save it manually. No pixel-match guarantee.
+193|N|Design tool integration|No direct design service connector.
+194|O|Regression tests|Schedule supported Docker test runs or browser checks. Each execution needs confirmation.
+195|P|Visual bug detection|/visualdiff identifies changed pixels in same-size images. It cannot decide correctness.
+196|N|Cross-platform builds|No mobile or desktop build farm.
+197|I|Migration testing|/migrate tests a SQLite schema, migration and optional assertion in memory.
+198|P|Production monitoring|Schedule /watch to compare permitted websites. No production metrics or escalation chain.
+199|I|Release notes|/releases groups conventional commit messages into changes, fixes and tests.
+200|N|Project reconstruction|No reliable recovery of missing code or files.
+201|P|Custom agent SDK|Python tool decorator and role definitions are extension points. No standalone SDK distribution.
+202|N|Plugin development environment|No plugin editor or packaging service.
+203|P|MCP server manager|One configured Streamable HTTP client can list and invoke approved tools. No server fleet management.
+204|N|Agent-to-agent protocol|No external agent messaging standard.
+205|P|Shared knowledge databases|Roles in one workspace share project notes. No team access controls.
+206|N|Multi-user collaboration|Single-operator local service.
+207|I|Agent version control|Custom agent edits create revisions. Open a version and save it to restore.
+208|I|Task templates|Quick start, mission editing and saved workflows allow reuse.
+209|I|Custom tool policies|Configure disabled tools, allowed web hosts, approved MCP names and application paths.
+210|N|Distributed execution|Workers run on one host.
+211|P|WebGL core|3D math and 2D Canvas projection. No WebGL renderer.
+212|N|Spatial audio|No spatial sound engine.
+213|P|Dynamic glass effects|Modal backdrop blur and core lighting. No real-time glass shaders.
+214|I|Command palette|Ctrl K or Command K searches pages, commands, projects' current data and recent tasks.
+215|N|Animated role avatars|Each role has an icon. No independent character animation.
+216|N|Infinite zoom canvas|No freeform document canvas.
+217|N|Transparent desktop overlay|No native window integration.
+218|P|Adaptive dashboards|Page content and layouts adapt to device width, mission state and active tools.
+219|I|Knowledge universe|Memory → Connections projects notes onto a rotating sphere and shows keyword links.
+220|N|Cinematic startup sequence|App opens directly into Mission control.
+221|P|Dream mode|Schedule /review for a retrospective. No idle detector or automatic self-editing.
+222|P|Parallel universe|Compare mode runs independent model responses. No OS-level parallel execution branches.
+223|N|Autonomous skill acquisition|No automatic generation and installation of tool code.
+224|P|Digital workforce|Multi-role council and assigned tasks. Assignments do not automatically run workers.
+225|P|Agent factory|Agent designer drafts a role with example tests. User imports and edits roles locally. No hosted deployment.
+226|P|Self-evaluation|/score measures specified term coverage. It does not validate truth.
+227|N|Prompt optimization|No automatic prompt tuning.
+228|N|Skill evolution|No learned modification of registered tools.
+229|I|Failure pattern recognition|/review counts recurring error messages and lists user feedback.
+230|P|Knowledge gap detection|/coverage checks requested terms against project notes. No concept-level assessment.
+231|O|Automatic learning curriculum|Curriculum generates a structured course from the goal with prerequisites, exercises and criteria.
+232|P|Behavior adaptation|Role instructions and project notes inform connected models. No behavioral training.
+233|P|Strategy benchmarking|Compare responses and ratings. No controlled experiment runner.
+234|P|Knowledge consolidation|Identical memory entries are merged within a project. No semantic deduplication.
+235|N|Improvement sandbox|The app never modifies its own runtime automatically.
+236|P|Video understanding|Generate a contact sheet and use Vision. No live video model.
+237|N|Object tracking|No real-time tracking layer.
+238|P|Handwriting recognition|A compatible Vision model may interpret uploaded handwriting. No handwriting-specific model.
+239|P|Equation recognition|Vision may extract equations. /calc accepts numeric arithmetic only.
+240|P|Screen element detection|The controller finds labeled DOM controls. Vision can inspect stills. No automatic pixel-based clicking.
+241|O|Visual document comparison|Use /visualdiff on image exports of equal dimensions with Pillow.
+242|O|Diagram understanding|Attach a diagram in Vision mode with an image-capable endpoint.
+243|N|Automatic image annotations|No annotation writer.
+244|P|Camera translation|Capture a still and request translation from a suitable Vision model.
+245|N|Physical measurement|No camera calibration.
+246|N|Full-duplex conversation|Voice input and output are separate.
+247|P|Whisper mode|Settings → Voice can reduce playback volume. No whisper synthesis.
+248|P|Noise suppression|Voice memo requests noise suppression when the browser supports it. No custom noise reduction model.
+249|N|Speaker identification|No speaker enrollment.
+250|N|Voice authentication|No biometric authentication.
+251|N|Conversational timing|No turn-taking controller.
+252|O|Live subtitles|Interim transcripts appear during supported browser dictation.
+253|I|Pronunciation dictionary|Voice preferences apply text substitutions before playback.
+254|N|Offline wake word|No always-on microphone service.
+255|N|Speaker separation|Local transcription does not perform diarization.
+256|O|Academic paper discovery|/papers retrieves Crossref publication metadata.
+257|O|Citation generation|/papers formats available title, year, author and DOI fields.
+258|N|Source credibility assessment|No automatic credibility rating.
+259|P|Contradiction detection|Evidence and Debate identify potential contradictions with a model. Conclusions need review.
+260|I|Research timelines|/timeline orders lines containing ISO dates.
+261|O|PDF table extraction|/tables exports detected tables using pdfplumber.
+262|O|Dataset discovery|/datasets looks up public dataset metadata.
+263|P|Literature review|Combine /papers, documents and a model follow-up. No systematic search or screening engine.
+264|I|Evidence mapping|/evidence indexes terms by attachment name and source line.
+265|P|Topic monitoring|Schedule /papers or /watch. Paper searches lack novelty filtering.
+266|N|Cloud provisioning|No infrastructure account or VM creation.
+267|N|Autoscaling|No elastic capacity manager.
+268|N|Distributed workers|Local threads only.
+269|N|GPU scheduler|No GPU orchestration.
+270|I|Automatic backups|Enable BACKUP_DAYS for automatic daily SQLite copies and retention. Manual backups via run.py --backup.
+271|N|Cloud provider switching|No workload migration.
+272|P|Container orchestration|Individual test containers only. No cluster management.
+273|P|Service health|System status and optional host telemetry. No service fleet dashboard.
+274|P|Disaster recovery|Manual database restore and restart checks. No redundant failover.
+275|N|Idle resource shutdown|No infrastructure power controls.
+276|P|Gmail and Outlook|Read labels or message subjects with manually supplied access tokens.
+277|O|Telegram and Discord|/telegram and /discord require explicit approval for a configured destination.
+278|N|WhatsApp Business|No WhatsApp client.
+279|P|GitHub and GitLab|Read issues on GitHub and project listings on GitLab. No remote writes.
+280|P|Drive and OneDrive|/connect lists Google Drive or OneDrive metadata. No synchronization.
+281|P|Notion and Obsidian|Notion user list and Markdown file handling. No live vault connection.
+282|N|Spotify playback|No playback client.
+283|P|Smart home|Read configured Home Assistant states. No device commands.
+284|N|Maps and navigation|No interactive maps or route service.
+285|P|Office and Workspace|Selected file formats and read-only service endpoints. No native collaborative editing.
+286|P|Holographic avatar|Interactive particle core, without human rig or spatial display.
+287|I|Particle neural sphere|Thousands of projected points respond to pointer movement and speech input state.
+288|P|Dynamic lighting|Voice memo amplitude changes the particle core behind the dialog. No ambient microphone monitoring.
+289|N|Physics-based transitions|No physical simulation engine.
+290|I|3D memory map|Rotate and inspect up to 55 project notes and their shared terms.
+291|P|System telemetry|/telemetry reads CPU, memory, disk and uptime. No streaming GPU charts.
+292|N|Cinematic task transitions|No task cutscenes.
+293|N|Shader engine|No custom shader editor.
+294|N|AR workspace|No augmented reality runtime.
+295|N|VR control room|No virtual reality runtime.
+296|P|Autonomous project manager|Blueprint, linked tasks and project summaries support management. No autonomous assignment and delivery.
+297|P|Personal AI operating system|File workspace, model tools and editor. No operating system or unrestricted terminal.
+298|O|AI Council|Orion, Forge and Apollo make proposals. A coordinator synthesizes them. Debate adds peer critique.
+299|P|Workflow generator|/workflow drafts steps for recognized phrases. Visual editor supports review, runs and scheduling.
+300|P|Persistent digital assistant|Local background workers, memory and schedules. No always-on hosting or cross-device sync.
+301|I|Numerical verification|/verify recalculates arithmetic equalities and checks numeric values against the supplied lines.
+302|I|Answer validation|/verify and Verified mode evaluate claims. Master can also require specific output text.
+303|I|Hallucination detection|Flags unsupported numeric, wording and negation changes against attached evidence. Heuristic with false positives and missed contradictions.
+304|I|Evidence-linked responses|/lookup and Verified responses identify the source filename, line number and matching text.
+305|I|Structured data reasoning|/reportdata groups CSV records, filters rows and computes aggregates. /query handles tables.
+306|O|Automatic model escalation|Verified with Auto escalates unresolved checks to up to three configured models.
+307|O|Answer regeneration|Verified prompts for one extractive correction per model after a failed source check.
+308|I|Semantic answer cache|Verified reuses successful checks for normalized phrases and common synonyms for 24 hours, scoped to project, model choice, masking rules and source revisions.
+309|I|Multi-stage verification|Verified ranks evidence, selects passages, checks each claim, then records an audit. Optional models add correction passes.
+310|I|Accuracy dashboard|Studio → Quality charts claim coverage by model with links to the underlying checks. This score measures evidence overlap.
+311|I|Mission deadlines|Set a deadline in Master. Expired missions stop starting steps, including during approval waits.
+312|O|Dynamic sub-agent creation|An ask step can instantiate a temporary named specialist with role instructions for one model call.
+313|I|Background task queues|SQLite queue, background workers, priorities, schedules, pause and cancellation.
+314|I|Dependency-aware execution|Master orders steps by prerequisites and references. The queue waits for required missions.
+315|I|Automatic task delegation|Assigns a specialist by tool, with manual overrides. The role directs model calls and labels deterministic tools.
+316|I|Execution time estimation|Dry run estimates sequential execution time from prior durations or defaults.
+317|I|Task cancellation recovery|Recover a cancelled Master, Workflow or Independent run from a safe checkpoint after its worker exits.
+318|I|Dry-run mode|Preview the graph, role assignments, planned writes, risks and call counts without executing actions.
+319|I|Conditional workflows|Master when conditions test a prior result for a substring and skip unmatched branches.
+320|I|Workflow loops|Master repeat runs up to eight iterations per step with an index and a total bound of 64.
+321|O|Automatic tab grouping|VenomDive extension → Tabs groups unpinned tabs by host on demand with optional browser permission.
+322|O|Browser session bookmarks|Save, restore and delete non-private HTTP and HTTPS tab lists in the extension options page.
+323|O|Visual website comparison|Attach two website screenshots for /visualdiff or /regression. Requires Pillow.
+324|I|Shopping cart management|Studio → Quality stores a project shopping list with quantity, prices and totals. Checkout is manual.
+325|O|Product availability alerts|Schedule /stock for an approved public URL. Text matching sends a project alert when availability changes.
+326|I|Automatic coupon comparison|Ranks supplied percentage and fixed coupon rules after applying minimum-spend and maximum-discount limits.
+327|O|Website translation overlays|Translate es, fr or hi overlays translated text on supported English page elements. Browser model or limited local UI dictionary. Original restores it.
+328|I|Interactive form completion with review|VenomDive Fill previews named edits and checks each control before applying an approved value.
+329|O|Multi-website research comparison|/webcompare extracts titles, summaries, prices and shared words from two to five allowed HTTPS pages.
+330|I|Browser task recording and replay|VenomDive Record, End record and Replay keep up to eight approved label-based actions in memory and repeat the reviews.
+331|O|AI pair programming|/develop uses the selected model to propose a source revision, review findings and a diff.
+332|I|Live code suggestions|Studio → Code checks edits and suggests project symbols. /infer supplies additional local feedback.
+333|I|Repository-wide refactoring|Rename across supported workspace source files with a diff, change fingerprint and atomic apply. Python uses tokens. Other supported languages use word boundaries.
+334|I|Automatic environment setup|setup_local.py creates an isolated environment, installs selected extras and tests a scratch database.
+335|I|Visual code changes|The editor compares revisions and renders added and removed lines. /develop also writes a diff.
+336|O|Git branch management|Local Git checkpoints, branch listing, creation, switching and restoring tracked project sources require Git.
+337|I|Build error intelligence|/buildfix uses build output, known error patterns and source locations to suggest fixes.
+338|I|Automatic test generation|/testgen generates Python unittests from supported functions, doctests and simple arithmetic. Review assertions before use.
+339|I|Application crash analysis|/buildfix reads a supplied crash log or traceback and links supported error locations to code.
+340|I|One-click project export|Files → Download project files exports current asset versions in a ZIP. Full database backup is separate.
+341|I|Living AI core|The dashboard core animates a projected point cloud with activity-driven movement.
+342|I|Neural connections|Nearby points in the core are joined with animated lines. This is an activity visualization.
+343|I|Interactive command wheel|Alt K opens the eight-section Studio command wheel.
+344|I|Transparent terminal|Alt T opens a translucent terminal for registered agent commands and recent history.
+345|I|Dynamic wallpapers|Studio → Workspace selects animated Aurora, Dusk or Ocean backgrounds or disables them.
+346|I|Agent status indicators|Mission and service indicators reflect queued, running, waiting, completed and failed states.
+347|I|Detachable panels|Open the current Studio panel in a separate browser window with the same workspace selected.
+348|I|Mini assistant mode|VenomDive exposes a compact floating controller with commands, focus and pause.
+349|I|Interactive execution timeline|Activity shows individual execution events. Studio also opens missions from the status strip.
+350|I|Live workspace minimap|Studio's vertical section markers track visible panels and scroll to the selected panel.
+351|O|Native Android app|Native Android Java client, manifest, resources, build script and signed preview APK. Requires a running companion server.
+352|O|Android home-screen widgets|Add the Venom Agent home widget for the last synced status and a shortcut to the app.
+353|O|Telegram Mini App dashboard|The companion serves a Telegram Mini App. Signed owner launches can monitor missions, submit tasks and hand off notes.
+354|O|Telegram voice commands|Private Telegram voice messages use local faster-whisper weights for plan and calculation commands.
+355|O|Telegram mission progress notifications|An opt-in bot listener sends mission status changes to the configured Telegram owner.
+356|O|Remote approval via Telegram|Private owner-only approval buttons check the current pending action and reject stale callbacks.
+357|O|Android share menu|Android accepts shared text and images into the native companion for review.
+358|O|Mobile document scanner|Camera or supplied image to /scan for contrast enhancement and optional four-corner correction. Requires Pillow on the host.
+359|O|Cross-device clipboard|Manually send and receive project text with a paired device. Clipboard reads expire after ten minutes.
+360|O|Desktop mission monitoring from Android|Pair with monitor access to view recent server missions and open their results on Android.
+361|I|Temporary sessions|run.py --temporary creates a clean, disposable workspace with automatic backups and remote services disabled.
+362|I|Application-specific permissions|Add tool names or app aliases such as app:editor to project restrictions in Privacy.
+363|I|Privacy zones|Mask literal phrases in outgoing model text and hide selected rectangles in VenomDive still frames before export.
+364|I|Budget enforcement|Runtime enforces call limits and a conservative rolling text-model spend estimate using configured prices. Image requests are blocked under a price cap.
+365|I|Network destination permissions|Restrict model and tool network hosts per project, in addition to the operator's web allowlist.
+366|I|Action preview|Approval cards, Master dry runs and VenomDive show the proposed operation before execution.
+367|I|Session isolation|Each project has scoped records. Temporary mode uses a separate database. The owner controls all projects.
+368|I|Automatic inactivity locking|Configure inactivity minutes in Privacy to clear this tab's session key and return to the connection screen.
+369|I|Device authorization dashboard|Issue scoped companion keys, see last use and expiry, and revoke access per project.
+370|O|Encrypted backups|Privacy exports an encrypted whole-database backup. restore.py validates and restores it in a new folder. Requires cryptography and SQLite serialization support.
+371|I|Agent Builder Studio|Studio → Knowledge and Agents let you create, customize, package, inspect and install instruction-based agents.
+372|O|Autonomous Development Studio|Studio → Code uses /develop for candidate edits, static checking, a correction attempt, diffs and Python test generation. Review and apply locally.
+373|O|Personal Cloud Computer|cloud/ supplies a self-hosted Docker desktop with Firefox, a terminal, persistent project storage and a private noVNC connection.
+374|O|AI Intelligence Router|Adaptive Auto routing uses recorded success and latency, subject to configured role preferences and available providers.
+375|I|Master Mission Mode|Master plans, assigns, checks and commits a bounded mission graph, with optional model steps and review gates.
+376|I|Action impact scoring|Master assigns a visible impact score using the operation category and checkpoint policy.
+377|I|Decision simulation|/decide runs 2,000 reproducible gain or loss trials per supplied scenario and ranks the results.
+378|I|Assumption tracker|Master saves a project assumption list for inspection and editing.
+379|I|Constraint solver|/solve searches subsets of up to 16 options under budget, exclusion, required-item and dependency constraints.
+380|I|Conflict resolution|Resolve contradictory notes in Knowledge, reopen older values, or model mutually exclusive choices with /solve.
+381|I|Priority inheritance|Higher priority propagates to prerequisites within Master and when enqueuing dependent missions.
+382|I|Resource forecasting|/forecast estimates time and model token use from recent successful work and call records.
+383|I|Opportunity detection|The overview and /forecast identify repeated prompts as automation candidates.
+384|I|Decision checkpoints|Master pauses at checkpoint steps and displays their definition before continuation.
+385|I|Strategy switching|A failing read-only step may switch to an explicit fallback and repeat its output check.
+386|I|Duplicate action prevention|Project request IDs deduplicate submissions. Master rejects duplicate output paths and records completed steps.
+387|I|Infinite loop detection|Cycle detection, iteration limits and repeated tool-call checks stop unbounded execution.
+388|I|Automatic retry timing|Master retries recoverable read failures up to three times at exponentially increasing intervals.
+389|I|Partial execution recovery|Resume safe checkpoints and retry only failed Independent actions. Indeterminate external writes require review.
+390|I|State consistency checker|Quality → Check workspace checks SQLite integrity, asset digests, task chains, mission files and approvals.
+391|I|Transaction-based execution|Master stages text writes, checks file versions and commits them in one SQLite transaction. External calls remain outside it.
+392|I|Precondition verification|Prerequisites, required file existence and required input text are checked before execution.
+393|I|Post-execution testing|Master must conditions validate each step result. Static QA and screenshot checks are separate tools.
+394|I|Execution timeout manager|Mission time limits stop subsequent steps and bound model calls. In-flight OS or network operations may finish.
+395|I|Failure isolation|Independent and unrelated Master branches keep separate outcomes so a failed step need not stop unrelated work.
+396|I|Memory sources|Notes store origin text, creation or update time, and optional mission references.
+397|I|Conflicting memory detection|Detects conflicting structured facts written as key = value, key followed by a colon, or key is value.
+398|I|Outdated information identification|Flags notes older than 90 days and those within a week of expiry. Automatic model context omits these.
+399|I|Memory importance decay|Relevance scoring halves a note's importance every 60 days while preserving its original rank.
+400|I|Memory relationship visualization|Knowledge → Connections visualizes associations between project memories.
+401|I|Selective memory sharing between agents|Restrict individual notes to selected agent roles for automatic context and recall.
+402|I|Memory import and export|Export notes as JSON or merge a package of up to 500 records with duplicate checks.
+403|I|Memory revision history|Editing a note appends a revision. Inspect and restore revisions from Knowledge. Deleting a note removes its history.
+404|I|Context-dependent personality preferences|Store style instructions by role, or override them with a role and mode pair.
+405|I|Automatic project knowledge summaries|The project knowledge summary combines current tasks, files, non-conflicting shared notes and review flags.
+406|I|Autonomous QA engineer|/qa automatically checks project code for supported syntax, merge markers, common Python issues and architecture rules. Execution tests are separate.
+407|O|Visual regression engine|/regression compares two screenshots with a configurable changed-pixel threshold. Requires Pillow.
+408|I|Dependency health dashboard|Code → Dependency status checks requirements.txt against installed Python packages. Version constraints use packaging when installed.
+409|I|API mock server|Code creates and removes keyed loopback JSON mock routes with an HTTP response code.
+410|I|Database relationship visualizer|Code → Inspect tables infers relationships from id and matching table_id columns on CSV or JSON imports.
+411|I|Natural language SQL|/query translates supported list, filter and aggregation phrases to parameterized SELECT queries on temporary tables.
+412|I|Automatic changelog tracking|Every new workspace file revision records a change. /changes and Studio show the history.
+413|O|Code ownership mapping|The Git owners view counts attributed lines by author in the local repository. Requires Git.
+414|I|Offline development environment|Edit, compare, version and check local workspace code offline. Git and sandbox execution require extra tools.
+415|I|Architecture violation detection|Detect forbidden imports using path-prefix and import-prefix rules for Python and supported JavaScript syntax.
+416|O|Cross-device task handoff|Handoff messages open as editable drafts in the target workspace. Requires a connected client.
+417|O|Notification synchronization|Mission state and recent alerts synchronize through polling while a companion is open. Android notifications require OS permission.
+418|O|Battery-aware execution|Android checks battery charge and adapts refresh timing. Supported browsers also reduce background work on low battery.
+419|I|Network-aware operation|Connection-aware refresh and retry in the dashboard. The Android companion also checks network availability.
+420|I|Device capability detection|Devices reports host, runtime, dependency and browser API availability. Detection does not grant permissions.
+421|I|Offline mission queue|Keep up to 20 pending dashboard missions after confirmation and resubmit on reconnect. Android has a persistent foreground retry queue.
+422|O|Bluetooth device integration|Devices reads battery percentage from a user-selected Web Bluetooth peripheral with the standard Battery Service.
+423|O|Desktop system tray integration|TRAY=1 starts an optional pystray menu for the dashboard and VenomDive on supported desktops.
+424|O|Android Quick Settings tile|Android Quick Settings tile opens the native companion after the tile is added.
+425|O|Global keyboard shortcuts|GLOBAL_KEYS=1 enables Ctrl Alt V and Ctrl Alt D with pynput on supported desktops. In-app shortcuts work independently.
+426|O|Storyboard generation|/storyboard produces numbered illustrated panels and a shot list from text beats with Pillow.
+427|O|Intelligent scene composition|The storyboard chooses framing, light and placement from scene cues. /thumbnail places text over the quieter half of an image.
+428|O|Consistent original characters|A name deterministically selects the same original illustrated character design and color across storyboard panels and runs.
+429|O|Automatic video subtitles|/captions produces an SRT attachment from speech using a locally installed faster-whisper model.
+430|O|Video scene detection|/scenes uses FFmpeg to find scene changes and exports a timestamp CSV.
+431|O|Background removal|/cutout removes an edge-connected background with tolerance. Optional rembg enables segmentation.
+432|O|Thumbnail generation|/thumbnail crops an image and composes a title on a 1280 × 720 cover with Pillow.
+433|I|Interactive infographics|/infographic converts a two-column CSV into a standalone interactive HTML bar chart.
+434|O|Color palette extraction|/palette extracts dominant colors and produces a swatch sheet and hex codes with Pillow.
+435|O|Brand identity generation|/brand generates a monogram, visual identity sheet and machine-readable color specification with Pillow.
+436|I|Split workspace profiles|Switch projects or detach panels in separate windows. Profiles separate data and preferences under one owner.
+437|I|Workspace snapshots|Snapshot current files, roles, tasks, notes and selected preferences. Restore into a new project.
+438|I|Project health score|Project health averages available task completion, mission success and memory freshness indicators.
+439|I|Interactive dependency tree|Expand task dependencies in the overview tree and navigate to their task controls.
+440|I|Universal drag and drop|Drop local files across dashboard views for review and upload. Reorder workflow steps by dragging.
+441|I|Command history suggestions|Type in the composer for matching past commands. The Studio terminal recalls recent input.
+442|I|Custom dashboard widgets|Select built-in dashboard widgets per project and save the layout.
+443|O|Live collaboration cursors|Canvas polls shared cursor positions for up to 30 active participants. Open another session or a paired browser to collaborate.
+444|I|Collaborative annotations|Click the project canvas to leave a positioned annotation. Collaborating clients receive saved annotations on refresh.
+445|I|Workspace templates|Launch, Development, Research and Design templates create projects with linked tasks and a starter file.
+446|I|Agent Studio|Studio combines agent design, local roles, style overrides, sharing, model routing and mission controls.
+447|O|Intelligent Model Fusion|Fusion uses two to four models on Auto, ranks candidates by evidence or overlap, then requests a synthesis.
+448|I|Agent Marketplace|A workspace-local marketplace includes starter agents, review, install, publish and JSON exchange. No public registry is hosted.
+449|I|Autonomous Mission Control Center|Studio and Activity show active missions, queue links, deadlines, reviews, recovery, task dependencies, project health and repeated work.
+450|N|Evolution Engine|No model training or automatic rewrites.
+451|I|VenomDive command strip|Open the integrated controller on a dashboard page with Alt V or use VenomDive in the sidebar.
+452|O|Current-tab browser extension|Optional unpacked Chromium extension runs in the tab you activate using activeTab and scripting.
+453|I|Control picker|Targets lists up to 150 named controls and supports selecting an item by its displayed number.
+454|I|Local phrase matching|Find my settings and similar phrases can highlight a uniquely matching label without a model.
+455|I|Live highlight|An outlined caption tracks the selected element while it remains on the page.
+456|I|Reviewed click|A confirmed click runs once on the selected element. A click does not guarantee a website outcome.
+457|I|Reviewed text entry|Preview the new value before replacing a plain text or search field or a text area.
+458|I|Text undo|Revert the last edit after review while the same field still has the value that was inserted.
+459|I|Stale target detection|Review again if a label, destination, field value or target node has changed.
+460|I|Dive command chains|Separate up to eight actions with then. Confirm each click and edit.
+461|I|In-page navigation|Find page text and scroll up, down, to the top or to the bottom.
+462|I|Session interruption|Pause, cancel a pending step with Esc or press Esc twice to close. Submitted missions have their own controls.
+463|I|Tab action history|Inspect the last 20 local action messages during the current controller session.
+464|O|Voice commands and reading|Use available browser speech recognition to dictate commands and speech synthesis to read selected text.
+465|O|Reviewed model guidance|In the dashboard, send a question and control names after review. The model can suggest a highlight only.
+466|I|Controller mission launch|Run /brief or another Agent mission from the dashboard controller after confirmation.
+467|I|Practice notebook|Try commands on the Title and Note fields. Save real Markdown revisions in Files.
+468|O|Live screen preview|Request a single shared surface with browser permission. No live feed goes to the model.
+469|O|Freeze and release|Freeze one frame and stop all tracks of the shared stream.
+470|I|Screenshot markup|Open an image and place up to 20 numbered markers. Undo or clear marks before saving.
+471|I|Saved captures|Store a marked frame as a JPEG in Dive frames under Files.
+472|O|Vision draft|Prepare an unsent Vision request with the saved frame. Starting it requires a suitable model.
+473|I|Independent command mode|Preserve successful results and skip commands that require a missing previous output.
+474|I|Recovery shortcuts|/preflight previews commands, /recover lists incomplete runs and Review incomplete steps prepares a new draft.
+475|I|Verified expense follow-ups|Use exact cents for supported totals, highest, lowest and ties. Consult the event for the saved source revision.
+476|I|Ghost Cursor|Open VenomDive and use Ghost Save note to preview a pointer without clicking.
+477|I|Website Layout Adaptation|Learned targets use labels and stable attributes to suggest replacements. Select and confirm a changed target.
+478|O|Cross-Tab Workflows|Use the desktop Chromium extension options to queue up to eight commands across tabs with VenomDive already active. Check each step.
+479|I|Visual Action Path|Use Path Title then Save note for a numbered route preview. Esc dismisses the overlay.
+480|I|Smart Waiting|Wait ready and Wait for Title poll visible controls and busy indicators for up to 15 seconds.
+481|O|Browser Workspace Profiles|Personal, Research and Development keep separate tab lists and in-memory workflows in extension options. Browser logins remain shared.
+482|I|Page-to-Spreadsheet|Export table 1 downloads a visible HTML table as an XLSX with plain text cells. Use the extension on other sites.
+483|I|Interactive Browser Teaching|Teach Publish, click a safe control and choose Remember. The name is held in this controller session.
+484|I|Website Accessibility Assistant|Landmarks and Next heading move focus among visible page regions and headings.
+485|O|Floating Mini Browser|Venom OS → Mini browser shows a movable, resizable view of a chosen tab using browser display capture. Viewing only.
+486|I|Task Difficulty Classification|Review draft estimates quick, standard or complex work. Auto can route by tier if models are configured.
+487|O|Context Relevance Inspector|Mission → Context shows redacted matching notes, retrieval scores and glossary terms for supported model conversations.
+488|I|Answer Freshness Detection|Context flags time-sensitive language and older reference dates or attachments. No live fact checking.
+489|O|Model Compatibility Checker|Intelligence reads a configured provider catalog on request or uses model capability overrides. Missing capabilities stay unknown.
+490|O|Adaptive Response Length|Send a length preference with supported model conversations based on task complexity and explicit wording.
+491|I|Personal Vocabulary Learning|Intelligence suggests recurring acronyms and names. Approve definitions for use in project prompts.
+492|I|Missing Information Detection|Review draft flags absent attachments, recipients, dates, target languages or debugging details using rules.
+493|O|Automatic Prompt Testing|/prompttest compares 2–5 variants with required and excluded phrases using a configured model. Writes JSON scores.
+494|I|Conversation Branch Merging|/merge combines 2–6 completed missions and ancestors in a deduplicated Markdown result. Follow up on the new mission.
+495|I|Knowledge Update Suggestions|Review conflicting and aging memory entries in Intelligence and open Memory to edit them.
+496|I|Figma-to-Code Workflow|/figma converts attached Figma JSON into HTML, CSS and layer notes. Images and vector artwork need original assets.
+497|I|Live Mobile Preview|Preview local HTML and inline CSS at phone and tablet sizes. Tracks saved revisions until edited. Scripts and external requests disabled.
+498|I|Automatic API Documentation|/apidocs generates OpenAPI and Markdown drafts from literal Python route decorators and common Express routes.
+499|I|Database Query Optimizer|/sqlplan uses SQLite EXPLAIN QUERY PLAN on attached schema in memory to suggest indexes and highlight scans. No live database changes.
+500|I|Code Complexity Heatmap|Release shows Python function branch estimates and JavaScript or TypeScript file estimates.
+501|I|Unused Code Detector|/unused flags Python imports, functions and unreferenced assets for manual review. Dynamic use can be missed.
+502|I|Automatic Design System|/designkit generates CSS variables and an HTML component sample from project colors and font sizes.
+503|I|Build Size Analyzer|/sizes and Release show file sizes and large compressed entries in ZIP, APK, JAR, AAB and wheel files.
+504|O|Version Compatibility Matrix|/compat compares Python 3.10–3.15 with project constraints and locally installed package metadata using packaging.
+505|I|Release Readiness Dashboard|Release summarizes source findings, recent QA mission outcomes, dependency rules, tasks and pending work. Refresh to recheck.
+506|O|QR Device Pairing|Enable the companion port and install qrcode. Generate a two-minute one-use invitation with selected permissions in Devices.
+507|O|Telegram Mission Cards|Configured owner receives private job status cards and can request /mission ID with applicable actions.
+508|O|Telegram File Delivery|The configured private owner can request a generated output from its mission card.
+509|O|Android Floating Assistant|Opt in to Android overlay permission for a draggable shortcut to the companion.
+510|O|Voice Message Replies|Telegram Voice reply uses local FFmpeg with flite and Opus. Android read-aloud uses device speech synthesis.
+511|O|Notification Action Buttons|Android mission notifications support review and permitted pause or resume actions when synchronized.
+512|O|Android Lock-Screen Controls|Opt in to a limited pause action on the lock screen. Android OS notification policy applies. Resume requires unlock.
+513|O|Tablet Desktop Mode|The native companion uses two panes on screens at least 720 dp wide. Venom OS windows support tablet touch.
+514|O|Telegram Daily Reports|Configure TELEGRAM_DAILY_UTC for a private once-daily activity summary while the listener is running. /daily requests one immediately.
+515|I|Device Presence Detection|Devices shows last sync and online, away, never synced or expired states for paired clients.
+516|I|Animated Venom Liquid Core|Procedural animated contours respond to voice level and mission activity. Switch the home screen to particles in Themes.
+517|I|Interactive Wallpaper Engine|The Venom OS background follows pointer movement, task activity and completion ratio. Honors reduced motion.
+518|I|3D Agent Command Center|Agents shows roles projected from a rotating 3D sphere. Select a role to inspect work or draft a new mission.
+519|O|Live Resource Rings|Project tokens use a rolling 24-hour display target. CPU and RAM use psutil, GPU uses a compatible nvidia-smi sensor. Missing values show a dash.
+520|I|Dynamic Island Assistant|Click the status pill to expand current and recent missions, refreshed from the host.
+521|I|AI Face Expressions|The core reacts to voice, active work, review, success and failure. Disable the face in Themes.
+522|I|Custom Startup Animation Editor|Themes lets you preview and save startup text, movement, duration and default view in this browser.
+523|I|Cinematic Mission Replay|Play, pause, seek and change speed through recorded mission events without repeating actions.
+524|I|Theme Marketplace|A local palette gallery and editor with validated theme JSON import and export. No hosted store.
+525|I|Venom OS Interface|Open the dock, widgets and multiple movable, resizable windows. Narrow screens use one visible app at a time.

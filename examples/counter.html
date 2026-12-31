@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Counter test</title>
+<style>body{background:#0b1011;color:#97ffdb;text-align:center;padding:14vh;font:24px system-ui}button{font:inherit;padding:15px;border-radius:10px;border:0}</style>
+<h1>Counter</h1>
+<button id="add">Add one</button><p id="value">Total 0</p>
+<script>
+let n=0
+document.querySelector('#add').onclick=()=>document.querySelector('#value').textContent='Total '+(++n)
+</script>
+</html>

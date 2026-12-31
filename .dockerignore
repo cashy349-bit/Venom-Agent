@@ -1,0 +1,14 @@
+*
+!run.py
+!vault.py
+!venom
+!ui
+!companion
+!examples
+!cloud
+**/__pycache__
+**/*.pyc
+**/.env
+**/*.sqlite*
+**/*.db
+**/*.log

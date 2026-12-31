@@ -1,0 +1,92 @@
+VENOM AGENT 1.3    /    LIVE TOUR
+=================================
+
+Start with the local exercises. You do not need a model, an API key or an APK.
+The guide points to real controls. On a tablet, turn the screen sideways.
+You can use the lesson menu to jump ahead or the minus button to hide the guide.
+
+ANDROID    /    FIRST TIME
+
+1. Download Venom-Agent-Full.zip to the main Download folder. Leave it zipped.
+   Install Termux from https://f-droid.org/packages/com.termux/ and open it.
+   Wait until the terminal is ready. Run these commands one at a time.
+
+   pkg update
+   pkg install python unzip -y
+   termux-setup-storage
+
+   Skip the last line if Termux can already read ~/storage/downloads.
+   Tap Allow when Android asks for storage access. Wait for the prompt.
+
+2. Use the next three lines if ~/Venom-Agent-Full does not exist yet.
+
+   unzip -q ~/storage/downloads/Venom-Agent-Full.zip -d ~
+   cd ~/Venom-Agent-Full
+   python start.py
+
+   If unzip cannot find the file, run ls ~/storage/downloads and compare the
+   filename, including capitalization. Remove any duplicate suffix like (1)
+   from the downloaded filename before retrying. Keep previous projects separate.
+
+3. Leave Termux running. Open the full private URL in Chrome on the same device.
+   Include everything after #. The port and key can change with each run.
+   The address in a recording is an example only. Keep your own URL private.
+
+4. Tap Fill command and the green up arrow. Check for 12*7 = 84. Tap Next.
+   Follow the highlighted controls. Scroll within a panel on smaller screens.
+   If a step stalls, tap the lesson name at the top and select that step again.
+
+   01–02    Calculate and inspect a replay.
+   03–05    Create a design kit, find three files and preview a tablet layout.
+   06       Open Agents in Venom OS and rotate the view.
+   07–08    Check a dry run. Run the workflow. Review the request to save
+            Reports/review.txt. Approve once to save the total of 294.
+   09       Load a VenomDive instruction. Confirm each action on the practice page.
+   10–11    Create and copy a device key. Tap Open companion. Paste it into
+            the new tab, connect, run /calc 9*9 and open the completed row.
+            Return to the first tab after you see 81.
+   12–13    Review model setup and the commands for regular use.
+
+   The web companion runs on this device. If a new tab is blocked, open the
+   companion address shown in the guide with /?tour at the end in a new tab.
+   A device key is separate from the private URL and from any AI provider key.
+   For a lost key, return to step 10 and create another one.
+
+5. Return to Termux. Press Ctrl+C to stop and clear the practice workspace.
+   In Termux you can press the CTRL extra key and then C. The tour does not
+   carry over into regular mode. Download any practice files you want first.
+   To practice again, run
+
+   cd ~/Venom-Agent-Full && python start.py
+
+REGULAR USE    /    OPTIONAL
+
+After closing practice, from the Venom-Agent-Full folder use one of these commands.
+Stop any older copy running on the same workspace first. Back up existing data
+before using a new release with it. See use.txt.
+
+   python run.py --no-browser
+
+   This opens your regular, saved workspace. You can run local tools with
+   no account. For ongoing device pairing, see the Android section of use.txt.
+   Create a fresh key in regular mode. A practice key expires when you stop.
+
+   python start.py --chat
+
+   For OpenRouter chat, enter the exact model ID from your account, followed
+   by your private provider key at the hidden prompt. The launcher keeps these
+   in the running process. Open the new link. Pick your model and Chat mode.
+   Try "Plan a three-page portfolio for a student developer." The provider
+   receives the request and may charge for use. This uses the normal workspace.
+
+COMPUTER
+
+Unzip the package and open a terminal inside Venom-Agent-Full. Use Python 3.10+
+with SQLite and a recent browser. On Windows run py -3 start.py. On macOS
+or Linux run python3 start.py. Open your private link on the same computer.
+Use the web companion on that computer for the exercise.
+
+If the page says disconnected, return to the original terminal. If the
+process stopped, restart it and use its new launch link. Avoid refreshing a
+practice page during an exercise as this returns the guide to lesson 01.
+The local server stays on this device. No tunnel or public URL is needed.

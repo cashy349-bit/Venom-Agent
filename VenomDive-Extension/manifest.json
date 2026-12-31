@@ -1,0 +1,29 @@
+{
+  "name": "VenomDive",
+  "version": "1.3.0",
+  "description": "A user-activated command strip for the current tab. Navigate, highlight, dictate and review an action before it runs.",
+  "manifest_version": 3,
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "launch.js"
+  },
+  "action": {
+    "default_title": "Toggle VenomDive on this tab"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+V"
+      },
+      "description": "Open VenomDive"
+    }
+  },
+  "optional_permissions": [
+    "tabs",
+    "tabGroups"
+  ],
+  "options_page": "tabs.html"
+}
